@@ -1,7 +1,10 @@
 ## David Preziuso — Personal Website
 
-This is a small, modern personal site for **David Preziuso**, a software engineer about 1.5 years out of college.  
-It’s built with plain HTML, CSS, and a bit of JavaScript—no framework required.
+Personal site for **David Preziuso**, full-stack developer at IBM Federal Consulting.
+
+**Live:** https://david-preziuso.github.io/david-preziuso-personal-website/
+
+Built with plain HTML, CSS, and a bit of JavaScript—no framework required.
 
 ### Structure
 
