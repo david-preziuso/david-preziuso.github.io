@@ -2,7 +2,7 @@
 
 Personal site for **David Preziuso**, full-stack developer at IBM Federal Consulting.
 
-**Live:** https://david-preziuso.github.io/david-preziuso-personal-website/
+**Live:** https://david-preziuso.github.io/
 
 Built with plain HTML, CSS, and a bit of JavaScript—no framework required.
 
