@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FounderCRM — Case study</title>
+    <style>
+      :root {
+        --ink: #1c1915;
+        --muted: #6d655c;
+        --line: #e6dfd3;
+        --paper: #f4efe6;
+        --card: #fffdf8;
+        --accent: #245c84;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.55;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(255, 253, 248, 0.96);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 18px;
+      }
+      .bar a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 650;
+        font-size: 13px;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      .kicker {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 650;
+        font-size: 0.78rem;
+        margin: 0 0 0.6rem;
+      }
+      h1 {
+        font-family: Georgia, "Iowan Old Style", serif;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        line-height: 1.15;
+        margin: 0 0 0.5rem;
+      }
+      .tagline {
+        font-size: 1.15rem;
+        margin: 0 0 1.5rem;
+        color: var(--ink);
+      }
+      .rule {
+        width: 64px;
+        height: 3px;
+        background: var(--accent);
+        margin: 0 0 1.5rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        color: #3f3a34;
+      }
+      h2 {
+        font-family: Georgia, serif;
+        font-size: 1.25rem;
+        margin: 2rem 0 0.75rem;
+      }
+      ul {
+        margin: 0 0 1rem;
+        padding-left: 1.2rem;
+        color: #3f3a34;
+      }
+      li {
+        margin-bottom: 0.45rem;
+      }
+      .grid {
+        display: grid;
+        gap: 0.75rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+      }
+      .card strong {
+        display: block;
+        color: var(--accent);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0.75rem 0 1.5rem;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        background: #efeae1;
+        border-radius: 999px;
+        padding: 0.25rem 0.7rem;
+        font-size: 0.8rem;
+        color: #4d463e;
+      }
+      .cta {
+        display: inline-flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .cta a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.55rem 0.95rem;
+        border-radius: 0.65rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .cta .primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .cta .secondary {
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <a href="../../index.html#projects">← Back to David Preziuso</a>
+    </div>
+    <main>
+      <p class="kicker">Case study</p>
+      <h1>FounderCRM</h1>
+      <p class="tagline">The CRM you never have to update.</p>
+      <div class="rule"></div>
+
+      <p>
+        FounderCRM is a database-backed CRM for early-stage founders and small B2B sales teams doing
+        founder-led sales. The job is not a complete contact database—it’s keeping every relationship
+        and open deal moving with a clear next step.
+      </p>
+
+      <h2>The problem</h2>
+      <p>
+        Founders selling for themselves lose deals when follow-ups slip, notes live in inboxes, and
+        the CRM only reflects what someone remembered to type. Traditional CRMs reward data entry.
+        FounderCRM rewards next actions grounded in records that already exist.
+      </p>
+
+      <h2>What it does</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Command center</strong>
+          Home priorities, contacts, deals, inbox, and calendar in one workspace.
+        </div>
+        <div class="card">
+          <strong>Pipeline that moves</strong>
+          Kanban deals with drag-and-drop stages, tasks, meetings, and follow-up reminders.
+        </div>
+        <div class="card">
+          <strong>Grounded AI</strong>
+          Recommendations and an assistant that cite stored records—no invented lead scores.
+        </div>
+        <div class="card">
+          <strong>Confirm before send</strong>
+          Email and calendar writes only leave the workspace when the founder confirms.
+        </div>
+      </div>
+
+      <h2>Product principles</h2>
+      <ul>
+        <li>The next action is the point of the product, not a complete database.</li>
+        <li>Every suggestion is traceable to a real record.</li>
+        <li>Nothing leaves the workspace without the founder’s confirmation.</li>
+        <li>A demo never pretends to be a real delivery.</li>
+        <li>A relationship or deal without a next step is stalled.</li>
+      </ul>
+
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="pill">Angular 19</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">Java 21</span>
+        <span class="pill">Spring Boot</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">Flyway</span>
+        <span class="pill">Gmail / Calendar adapters</span>
+      </div>
+
+      <h2>Demo</h2>
+      <p>
+        The app ships with a seeded demo workspace (prospects, opportunities, email threads,
+        meetings, tasks, and AI recommendations) so you can review a briefing, accept a suggested
+        stage change, and ask what to do today without Google or OpenAI credentials.
+      </p>
+      <p>
+        Live hosted demos are available on request—happy to walk through the product or spin up a
+        private session.
+      </p>
+
+      <div class="cta">
+        <a class="primary" href="mailto:David.Preziuso@ibm.com?subject=FounderCRM%20demo%20request"
+          >Request a demo</a
+        >
+        <a class="secondary" href="../../index.html#projects">Back to projects</a>
+      </div>
+    </main>
+  </body>
+</html>

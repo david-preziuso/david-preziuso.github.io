@@ -1,0 +1,13 @@
+{
+  "name": "david-preziuso-personal-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website for software engineer David Preziuso.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}
+
