@@ -37,6 +37,13 @@ body {
   scroll-behavior: smooth;
 }
 
+/* Solid fallback behind the gradient, so the overscroll "bounce" area on
+   trackpads and phones is dark instead of the browser's default white. */
+html {
+  background-color: #020617;
+  color-scheme: dark;
+}
+
 body {
   min-height: 100vh;
 }
