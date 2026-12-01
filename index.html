@@ -25,7 +25,72 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="stylesheet" href="./styles.css?v=2026-12-01d" />
+    <!-- Structured profile for search engines and AI tools (see also /llms.txt) -->
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://david-preziuso.github.io/#person",
+      "name": "David Preziuso",
+      "url": "https://david-preziuso.github.io/",
+      "image": "https://david-preziuso.github.io/images/david-preziuso.jpg",
+      "email": "mailto:20davidpreziuso@gmail.com",
+      "jobTitle": "Full-Stack Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "IBM Federal Consulting"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Washington",
+        "addressRegion": "DC",
+        "addressCountry": "US"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Gettysburg College"
+      },
+      "knowsLanguage": [
+        "English",
+        "Spanish"
+      ],
+      "knowsAbout": [
+        "Java",
+        "Spring Boot",
+        "Angular",
+        "TypeScript",
+        "PostgreSQL",
+        "pgvector",
+        "REST APIs",
+        "MuleSoft",
+        "Prisma Cloud",
+        "SonarQube",
+        "AWS",
+        "Docker",
+        "Applied AI",
+        "Large language models"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "MuleSoft Certified Developer – Level 1"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AWS Certified Cloud Practitioner"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "IBM Enterprise Design Thinking Practitioner"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/david-preziuso",
+        "https://www.linkedin.com/in/david-preziuso-4299b0221/"
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="./styles.css?v=2026-12-01e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -49,6 +114,10 @@
             <li><a href="#experience">Experience</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
+          <button type="button" class="cmdk-trigger" aria-haspopup="dialog" aria-label="Open command menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.87 10.59l4.27 4.27 1.41-1.41-4.27-4.27A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+            <kbd class="cmdk-shortcut">⌘K</kbd>
+          </button>
         </nav>
       </div>
     </header>
@@ -210,7 +279,7 @@
             </a>
             <div class="card-body">
               <div class="card-header">
-                <h3>ProductPilot</h3>
+                <h3 style="view-transition-name: productpilot-title">ProductPilot</h3>
                 <span class="badge">Product ops</span>
               </div>
               <p>
@@ -254,7 +323,7 @@
             </a>
             <div class="card-body">
               <div class="card-header">
-                <h3>FounderCRM</h3>
+                <h3 style="view-transition-name: foundercrm-title">FounderCRM</h3>
                 <span class="badge">Sales</span>
               </div>
               <p>
@@ -381,6 +450,29 @@
       </div>
     </footer>
 
-    <script src="./script.js?v=2026-12-01d"></script>
+    <dialog class="cmdk" aria-label="Command menu">
+      <div class="cmdk-box">
+        <div class="cmdk-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.87 10.59l4.27 4.27 1.41-1.41-4.27-4.27A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+          <input
+            type="text"
+            class="cmdk-input"
+            placeholder="Jump to a section, project, or link…"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="cmdk-list"
+            aria-autocomplete="list"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd>Esc</kbd>
+        </div>
+        <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Results"></ul>
+        <p class="cmdk-empty" hidden>No matches.</p>
+        <p class="cmdk-footer"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open</p>
+      </div>
+    </dialog>
+
+    <script src="./script.js?v=2026-12-01e"></script>
   </body>
 </html>

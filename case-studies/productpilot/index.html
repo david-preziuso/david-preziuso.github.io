@@ -210,7 +210,35 @@
     .tldr li { margin-bottom: 0.3rem; }
     .tldr .note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #5b554d; max-width: none; }
     @media (max-width: 640px) { .tldr dl { grid-template-columns: 1fr; gap: 0.2rem; } .tldr dd { margin-bottom: 0.6rem; } }
+      @view-transition { navigation: auto; }
+    ::view-transition-group(*) { animation-duration: 0.28s; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "ProductPilot — case study",
+    "description": "AI-assisted product management workspace that turns customer feedback into scored opportunities, PRDs, and approved GitHub issues.",
+    "url": "https://david-preziuso.github.io/case-studies/productpilot/",
+    "author": {
+      "@type": "Person",
+      "@id": "https://david-preziuso.github.io/#person",
+      "name": "David Preziuso",
+      "url": "https://david-preziuso.github.io/"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "name": "ProductPilot",
+      "codeRepository": "https://github.com/david-preziuso/ProductPilot",
+      "programmingLanguage": [
+        "Java",
+        "TypeScript",
+        "SQL"
+      ]
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -221,7 +249,7 @@
 <div class="doc">
 <section>
   <p class="kicker">Portfolio case study</p>
-  <h1>ProductPilot</h1>
+  <h1 style="view-transition-name: productpilot-title">ProductPilot</h1>
   <p class="lede">Turn customer feedback into product decisions and engineering work.</p>
   <div class="rule"></div>
   <aside class="tldr" aria-label="Summary">
