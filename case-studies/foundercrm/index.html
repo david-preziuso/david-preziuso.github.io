@@ -147,15 +147,43 @@
         color: var(--accent);
         background: transparent;
       }
-    </style>
-  </head>
+        @view-transition { navigation: auto; }
+    ::view-transition-group(*) { animation-duration: 0.28s; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  </style>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "FounderCRM — case study",
+    "description": "CRM for founder-led sales whose AI suggestions cite real records and never send without confirmation.",
+    "url": "https://david-preziuso.github.io/case-studies/foundercrm/",
+    "author": {
+      "@type": "Person",
+      "@id": "https://david-preziuso.github.io/#person",
+      "name": "David Preziuso",
+      "url": "https://david-preziuso.github.io/"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "name": "FounderCRM",
+      "codeRepository": "https://github.com/david-preziuso/FounderCRM",
+      "programmingLanguage": [
+        "Java",
+        "TypeScript",
+        "SQL"
+      ]
+    }
+  }
+  </script>
+</head>
   <body>
     <div class="bar">
       <a href="../../index.html#projects">← Back to David Preziuso</a>
     </div>
     <main>
       <p class="kicker">Case study</p>
-      <h1>FounderCRM</h1>
+      <h1 style="view-transition-name: foundercrm-title">FounderCRM</h1>
       <p class="tagline">The CRM you never have to update.</p>
       <div class="rule"></div>
 

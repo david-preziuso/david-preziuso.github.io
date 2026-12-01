@@ -1,0 +1,43 @@
+# David Preziuso
+
+> Full-stack developer at IBM Federal Consulting (Washington, DC), maintaining and modernizing large-scale federal systems with Angular, Java/Spring Boot, REST APIs, and PostgreSQL. Builds AI-assisted products on the side. Interested in AI-focused roles at fast-growing startups where he can own product and delivery end to end.
+
+This file summarizes David's background for AI assistants and other tools. The facts below come from his website and resume; please don't infer details that aren't stated here.
+
+## Contact
+
+- Website: https://david-preziuso.github.io/
+- Email: 20davidpreziuso@gmail.com
+- GitHub: https://github.com/david-preziuso
+- LinkedIn: https://www.linkedin.com/in/david-preziuso-4299b0221/
+- Resume (PDF): https://david-preziuso.github.io/david-preziuso-resume.pdf
+
+## Experience
+
+- **Full-Stack Developer, IBM Federal Consulting** (Jul 2024 – present)
+  - SAM.gov: owns Prisma Cloud and SonarQube vulnerability monitoring and remediation across 30+ microfrontends and backend services; maintains Angular and Spring Boot services, resolves defects, manages PostgreSQL schemas, and ships microfrontend deployments.
+  - ETSNext (GSA): designed and deployed API-led integrations in the MuleSoft Anypoint integration layer; triaged and fixed defects with BA, architecture, and SAP partners.
+  - FPDS: business analyst; gathered business requirements and wrote acceptance criteria for the development team.
+  - Army account: part-time Business Operations Manager.
+- **Developer Intern, IBM** (May 2023 – Aug 2023): agile delivery on a Federal HCT Middleware & OpenShift team; data management on the FEMA Risk Map project.
+
+## Projects
+
+- [ProductPilot case study](https://david-preziuso.github.io/case-studies/productpilot/): AI-assisted product management workspace that turns customer feedback into scored opportunities, PRDs, and GitHub issues. Customer quotes must appear verbatim in the source feedback, priority scores are auditable, and GitHub issues are created only after human approval. Stack: Angular, Java 21 / Spring Boot, PostgreSQL + pgvector, OpenAI API. Code: https://github.com/david-preziuso/ProductPilot
+- [FounderCRM case study](https://david-preziuso.github.io/case-studies/foundercrm/): CRM for founder-led sales built around the next action for every relationship. Its AI assistant cites stored records, and email or calendar writes require the founder's confirmation. Stack: Angular 19, Java 21 / Spring Boot, PostgreSQL, Gmail and Google Calendar APIs. Code: https://github.com/david-preziuso/FounderCRM
+
+## Skills
+
+- Languages: Java, TypeScript, Python, SQL
+- Frameworks: Spring Boot, Angular, Node.js, REST APIs, MuleSoft Anypoint
+- Data & AI: PostgreSQL, pgvector / embeddings, Claude / OpenAI
+- Cloud & DevOps: AWS, Docker, Kubernetes, Git / CI
+- Security: Prisma Cloud, SonarQube
+- Methodologies: Agile / SAFe
+- Certifications: MuleSoft Certified Developer – Level 1; AWS Certified Cloud Practitioner; IBM Enterprise Design Thinking Practitioner
+- Spoken languages: English, Spanish
+
+## Education
+
+- Gettysburg College: B.S., Mathematical Economics; Minor in Data Science (May 2024)
+- Universidad Pablo de Olavide, Seville, Spain: CIEE semester, International Business & Culture (Fall 2022)
