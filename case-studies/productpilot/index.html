@@ -4,6 +4,12 @@
   <meta charset="utf-8"/>
   <title>ProductPilot — Turn customer feedback into product decisions and engineering work</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Case study: ProductPilot, an AI-assisted product workspace that turns customer feedback into scored opportunities, PRDs, and approved GitHub issues. Built by David Preziuso."/>
+  <meta property="og:title" content="ProductPilot — case study by David Preziuso"/>
+  <meta property="og:description" content="Customer feedback to scored opportunities, PRDs, and approved GitHub issues, with the customer's words kept as evidence."/>
+  <meta property="og:image" content="https://david-preziuso.github.io/case-studies/productpilot/shots/06-opportunities.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml"/>
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -188,6 +194,22 @@
       }
       th:first-child, td:first-child { width: auto; }
     }
+    .tldr {
+      margin: 0 0 1.6rem;
+      padding: 1.1rem 1.25rem 1.2rem;
+      background: #fffdf8;
+      border: 1px solid #e3dccf;
+      border-left: 4px solid #0e6b52;
+      border-radius: 12px;
+    }
+    .tldr .kicker { margin: 0 0 0.6rem; }
+    .tldr dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.55rem 1rem; margin: 0; }
+    .tldr dt { font-weight: 650; font-size: 0.9rem; color: #14241f; }
+    .tldr dd { margin: 0; font-size: 0.95rem; }
+    .tldr ul { margin: 0; padding-left: 1.1rem; }
+    .tldr li { margin-bottom: 0.3rem; }
+    .tldr .note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #5b554d; max-width: none; }
+    @media (max-width: 640px) { .tldr dl { grid-template-columns: 1fr; gap: 0.2rem; } .tldr dd { margin-bottom: 0.6rem; } }
   </style>
 </head>
 <body>
@@ -202,6 +224,27 @@
   <h1>ProductPilot</h1>
   <p class="lede">Turn customer feedback into product decisions and engineering work.</p>
   <div class="rule"></div>
+  <aside class="tldr" aria-label="Summary">
+    <p class="kicker">At a glance</p>
+    <dl>
+      <dt>The problem</dt>
+      <dd>Feedback arrives everywhere, and by the time it becomes a ticket the customer’s actual words are gone.</dd>
+      <dt>What I built</dt>
+      <dd>A full-stack workspace, end to end: feedback widget, shared inbox, classification, similarity grouping, a transparent priority score, editable PRDs, approved GitHub issues, and a roadmap.</dd>
+      <dt>Stack</dt>
+      <dd>Angular · Java 21 / Spring Boot · PostgreSQL + pgvector · OpenAI with a local fallback · GitHub API</dd>
+      <dt>Key decisions</dt>
+      <dd>
+        <ul>
+          <li><strong>Quotes are evidence.</strong> A supporting quote must appear in the original note, and quotes stay attached through the PRD.</li>
+          <li><strong>AI suggests, people decide.</strong> Similar notes are grouped only after a person confirms, and a GitHub issue is created only after explicit approval.</li>
+          <li><strong>A score you can audit.</strong> Weights are editable, and a blank input is left out and the rest renormalized instead of being counted as zero.</li>
+          <li><strong>Works without keys.</strong> With no API key, a deterministic classifier takes over and the UI labels its output as simulated.</li>
+        </ul>
+      </dd>
+    </dl>
+    <p class="note">The walkthrough below shows the seeded demo workspace with the AI provider in simulated mode, so every number on screen can be reproduced exactly.</p>
+  </aside>
   <p>ProductPilot is an AI-assisted product management platform for early-stage startups. One workspace holds a company’s feedback, the decision about what to build, and the engineering ticket.</p>
   <p><strong>The problem.</strong> Startups collect feedback on the website, in support, and in email. The hard part is organizing those requests, noticing that different wordings are one problem, and turning that into something engineering can build. The customer’s sentence is usually shortened at each handoff.</p>
   <p><strong>The solution.</strong> ProductPilot centralizes the notes, suggests a category, lets a person confirm a recurring problem, and calculates a priority score the team can inspect. From that opportunity it drafts an editable requirements document and an engineering ticket. The original quotes stay attached. A person approves the ticket. The software does not make the product decision.</p>
