@@ -215,7 +215,7 @@ main {
 /* About (top bio) */
 
 .about {
-  padding-top: 5rem;
+  padding-top: 2.5rem;
   padding-bottom: 3.5rem;
 }
 
@@ -800,7 +800,7 @@ main {
   }
 
   .about {
-    padding-top: 4.25rem;
+    padding-top: 1.75rem;
   }
 
   .about-card {
