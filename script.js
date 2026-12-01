@@ -1,7 +1,5 @@
-// Simple theme + nav behavior for the site
+// Nav behavior for the site
 
-const body = document.body;
-const themeToggle = document.querySelector(".theme-toggle");
 const navToggle = document.querySelector(".nav-toggle");
 const navLinks = document.querySelector(".nav-links");
 const yearEl = document.getElementById("year");
@@ -9,23 +7,6 @@ const yearEl = document.getElementById("year");
 // Current year in footer
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear().toString();
-}
-
-// Restore theme from localStorage
-const THEME_KEY = "david-preziuso-theme";
-const savedTheme = window.localStorage.getItem(THEME_KEY);
-
-if (savedTheme === "light") {
-  body.classList.add("light");
-}
-
-function toggleTheme() {
-  const isLight = body.classList.toggle("light");
-  window.localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
-}
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", toggleTheme);
 }
 
 // Mobile navigation
