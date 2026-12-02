@@ -1059,3 +1059,32 @@ main {
     animation: none;
   }
 }
+
+/* Project cards share row tracks so the summary, the callout, the tags and the
+   footer start at the same height on every card in a row, whatever the text length.
+   Rows: media, header, summary, focus callout, tags, footer. */
+
+@supports (grid-template-rows: subgrid) {
+  .project-card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .project-card .card-body {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .project-card .card-body > * {
+    align-self: start;
+  }
+
+  .project-card .card-body .card-footer {
+    align-self: end;
+    margin-top: 0;
+  }
+}
