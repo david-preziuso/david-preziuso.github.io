@@ -194,6 +194,22 @@
       }
       th:first-child, td:first-child { width: auto; }
     }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: #f7f5f1;
+      padding: 0.08rem 0.3rem;
+      border-radius: 5px;
+    }
+    pre {
+      background: #f7f5f1;
+      border: 1px solid #e6e1d8;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      overflow-x: auto;
+      margin: 0.5rem 0 0.9rem;
+    }
+    pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.55; }
     .tldr {
       margin: 0 0 1.6rem;
       padding: 1.1rem 1.25rem 1.2rem;
@@ -260,7 +276,7 @@
       <dt>What I built</dt>
       <dd>A full-stack workspace, end to end: feedback widget, shared inbox, classification, similarity grouping, a transparent priority score, editable PRDs, approved GitHub issues, and a roadmap.</dd>
       <dt>Stack</dt>
-      <dd>Angular · Java 21 / Spring Boot · PostgreSQL + pgvector · OpenAI with a local fallback · GitHub API</dd>
+      <dd>Angular · Java 21 / Spring Boot · PostgreSQL + pgvector · OpenAI with a local fallback · GitHub API · MCP server (Spring AI)</dd>
       <dt>Key decisions</dt>
       <dd>
         <ul>
@@ -445,6 +461,47 @@
   </table>
 </section>
 
+<section class="break" id="mcp">
+  <p class="kicker">Beyond the app</p>
+  <h2>Ask Claude about the workspace (MCP)</h2>
+  <p>ProductPilot also runs a read-only <strong>Model Context Protocol (MCP) server</strong>, the open standard AI assistants use to connect to outside apps. A PM can open Claude and ask <em>“What are customers most frustrated about this month? Quote them.”</em> Claude calls ProductPilot’s tools and answers from the workspace, with verbatim quotes and the ids to check them.</p>
+  <p>The split of work is the point: <strong>the model does the reasoning, and the server only reads data.</strong> Each tool is a thin wrapper around a service the app already uses, so there is no second copy of the business logic.</p>
+  <div class="path">
+    <article><p><strong>1. Ask</strong> The PM asks a question in Claude (or any MCP client).</p></article>
+    <article><p><strong>2. Call</strong> Claude picks a tool, such as <code>search_feedback</code>, and calls <code>/mcp</code>.</p></article>
+    <article><p><strong>3. Check</strong> The server verifies the access token and fixes the workspace to the token’s.</p></article>
+    <article><p><strong>4. Answer</strong> Existing services read that workspace. Claude writes the answer from the results.</p></article>
+  </div>
+  <table>
+    <thead><tr><th>Tool</th><th>What Claude gets back</th></tr></thead>
+    <tbody>
+      <tr><td><code>search_feedback</code></td><td>Feedback matching a keyword and optional category, status, priority, or product area.</td></tr>
+      <tr><td><code>get_feedback</code></td><td>One note in full, with its analysis, similar feedback, and linked tickets.</td></tr>
+      <tr><td><code>get_insights</code></td><td>Totals, top complaints and requests, themes, and the weekly trend for a date range.</td></tr>
+      <tr><td><code>list_opportunities</code></td><td>Opportunities ranked by priority score.</td></tr>
+      <tr><td><code>get_opportunity</code></td><td>Score inputs, the score explanation, and the linked evidence.</td></tr>
+      <tr><td><code>get_prd</code></td><td>The latest requirements document, including its customer quotes.</td></tr>
+    </tbody>
+  </table>
+  <p>Two prompt templates, <em>weekly feedback digest</em> and <em>opportunity brief</em>, tell an assistant which tools to call and how to cite what it finds.</p>
+  <h3>Safety design</h3>
+  <table>
+    <thead><tr><th>Risk</th><th>What the server does</th></tr></thead>
+    <tbody>
+      <tr><td>Reading another company’s data</td><td>Each access token covers one workspace. The workspace comes from the token, never from what the model sends, and every call still passes the normal membership check. Removing someone from a workspace cuts off their tokens.</td></tr>
+      <tr><td>Leaked or misused credentials</td><td>Tokens are read-only, shown once, stored as SHA-256 hashes, and revocable from Settings. <code>/mcp</code> refuses normal app logins, and MCP tokens are refused on the REST API.</td></tr>
+      <tr><td>Prompt injection in feedback</td><td>Customer text is fenced the same way as model input, and every result tells the model that it is data, not instructions.</td></tr>
+      <tr><td>Oversharing</td><td>Email addresses are removed from every result. Results are size-capped, each token is rate-limited, and every tool call is written to the audit log.</td></tr>
+      <tr><td>Unapproved changes</td><td>There are no write tools. Anything that changes data stays behind the app’s own approval steps.</td></tr>
+    </tbody>
+  </table>
+  <p>End-to-end tests start the real server and connect with the official MCP Java client. They check, among other things, that a token for one workspace cannot read another, even when the model passes a different workspace id.</p>
+  <h3>Connect Claude Code</h3>
+  <pre><code>claude mcp add --transport http productpilot http://localhost:8088/mcp \
+  --header "Authorization: Bearer ppmcp_…"</code></pre>
+  <p class="note">The token comes from <strong>Settings → Connect an AI assistant (MCP)</strong>. Built with Spring AI 1.1 and the official MCP Java SDK over streamable HTTP.</p>
+</section>
+
 <section class="break">
   <p class="kicker">Architecture</p>
   <h2>What is actually running</h2>
@@ -457,7 +514,8 @@
     <tbody>
       <tr><td>Product UI</td><td>Angular 19. The signed-in workspace.</td></tr>
       <tr><td>Widget</td><td>Vanilla JavaScript. Posts to a public feedback endpoint. No customer credential in the script.</td></tr>
-      <tr><td>API</td><td>Java 21 and Spring Boot 3.4. Stateless JWT. Passwords stored as BCrypt hashes.</td></tr>
+      <tr><td>API</td><td>Java 21 and Spring Boot 3.5. Stateless JWT. Passwords stored as BCrypt hashes.</td></tr>
+      <tr><td>AI assistants</td><td>Read-only MCP server at <code>/mcp</code> (Spring AI, streamable HTTP). Per-workspace access tokens.</td></tr>
       <tr><td>Database</td><td>PostgreSQL 16 with pgvector. Schema created by Flyway. Embeddings are 128-dimensional.</td></tr>
       <tr><td>Tenancy</td><td>Notes, tickets, themes, opportunities, roadmap cards, and requirements belong to one workspace.</td></tr>
       <tr><td>Delivery</td><td>Docker Compose can run Postgres, the API, and the built Angular app. Locally, Postgres runs in Docker and the API and Angular run on the host.</td></tr>

@@ -23,14 +23,14 @@ This file summarizes David's background for AI assistants and other tools. The f
 
 ## Projects
 
-- [ProductPilot case study](https://david-preziuso.github.io/case-studies/productpilot/): AI-assisted product management workspace that turns customer feedback into scored opportunities, PRDs, and GitHub issues. Customer quotes must appear verbatim in the source feedback, priority scores are auditable, and GitHub issues are created only after human approval. Stack: Angular, Java 21 / Spring Boot, PostgreSQL + pgvector, OpenAI API. Code: https://github.com/david-preziuso/ProductPilot
+- [ProductPilot case study](https://david-preziuso.github.io/case-studies/productpilot/): AI-assisted product management workspace that turns customer feedback into scored opportunities, PRDs, and GitHub issues. Customer quotes must appear verbatim in the source feedback, priority scores are auditable, and GitHub issues are created only after human approval. It also runs a read-only MCP server so Claude and other AI assistants can query a workspace, secured with hashed per-workspace tokens, prompt-injection fencing, and audit logging. Stack: Angular, Java 21 / Spring Boot, PostgreSQL + pgvector, OpenAI API, MCP (Spring AI). Code: https://github.com/david-preziuso/ProductPilot
 - [FounderCRM case study](https://david-preziuso.github.io/case-studies/foundercrm/): CRM for founder-led sales built around the next action for every relationship. Its AI assistant cites stored records, and email or calendar writes require the founder's confirmation. Stack: Angular 19, Java 21 / Spring Boot, PostgreSQL, Gmail and Google Calendar APIs. Code: https://github.com/david-preziuso/FounderCRM
 
 ## Skills
 
 - Languages: Java, TypeScript, Python, SQL
 - Frameworks: Spring Boot, Angular, Node.js, REST APIs, MuleSoft Anypoint
-- Data & AI: PostgreSQL, pgvector / embeddings, Claude / OpenAI
+- Data & AI: PostgreSQL, pgvector / embeddings, Claude / OpenAI, MCP
 - Cloud & DevOps: AWS, Docker, Kubernetes, Git / CI
 - Security: Prisma Cloud, SonarQube
 - Methodologies: Agile / SAFe

@@ -208,3 +208,46 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   dialog.addEventListener("close", () => trigger.focus());
 })();
 
+
+// Highlight the nav link for the section currently in view
+
+(() => {
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = links
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.offsetTop <= marker) current = section;
+    }
+    if (atBottom) current = sections[sections.length - 1];
+    links.forEach((link) => {
+      if (link.getAttribute("href") === `#${current.id}`) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", update);
+  update();
+})();

@@ -189,8 +189,13 @@ main {
 }
 
 .nav-links a:hover::after,
-.nav-links a:focus-visible::after {
+.nav-links a:focus-visible::after,
+.nav-links a[aria-current="location"]::after {
   width: 100%;
+}
+
+.nav-links a[aria-current="location"] {
+  color: var(--text);
 }
 
 .nav-toggle {
