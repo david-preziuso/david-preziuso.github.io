@@ -1,157 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Case study: FounderCRM, a CRM for founder-led sales whose AI suggestions cite real records and never send without confirmation. Built by David Preziuso." />
-    <meta property="og:title" content="FounderCRM — case study by David Preziuso" />
-    <meta property="og:description" content="The CRM you never have to update: next actions grounded in real records, with nothing sent without the founder's confirmation." />
-    <meta property="og:image" content="https://david-preziuso.github.io/images/og-card.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
-    <title>FounderCRM — Case study</title>
-    <style>
-      :root {
-        --ink: #1c1915;
-        --muted: #6d655c;
-        --line: #e6dfd3;
-        --paper: #f4efe6;
-        --card: #fffdf8;
-        --accent: #245c84;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-        color: var(--ink);
-        background: var(--paper);
-        line-height: 1.55;
-      }
-      .bar {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: rgba(255, 253, 248, 0.96);
-        border-bottom: 1px solid var(--line);
-        padding: 10px 18px;
-      }
-      .bar a {
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 650;
-        font-size: 13px;
-      }
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
-      }
-      .kicker {
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-        font-weight: 650;
-        font-size: 0.78rem;
-        margin: 0 0 0.6rem;
-      }
-      h1 {
-        font-family: Georgia, "Iowan Old Style", serif;
-        font-size: clamp(1.8rem, 3vw, 2.4rem);
-        line-height: 1.15;
-        margin: 0 0 0.5rem;
-      }
-      .tagline {
-        font-size: 1.15rem;
-        margin: 0 0 1.5rem;
-        color: var(--ink);
-      }
-      .rule {
-        width: 64px;
-        height: 3px;
-        background: var(--accent);
-        margin: 0 0 1.5rem;
-      }
-      p {
-        margin: 0 0 1rem;
-        color: #3f3a34;
-      }
-      h2 {
-        font-family: Georgia, serif;
-        font-size: 1.25rem;
-        margin: 2rem 0 0.75rem;
-      }
-      ul {
-        margin: 0 0 1rem;
-        padding-left: 1.2rem;
-        color: #3f3a34;
-      }
-      li {
-        margin-bottom: 0.45rem;
-      }
-      .grid {
-        display: grid;
-        gap: 0.75rem;
-        margin: 1rem 0 1.5rem;
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 0.9rem 1rem;
-      }
-      .card strong {
-        display: block;
-        color: var(--accent);
-        font-size: 0.8rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        margin-bottom: 0.25rem;
-      }
-      .stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        margin: 0.75rem 0 1.5rem;
-      }
-      .pill {
-        border: 1px solid var(--line);
-        background: #efeae1;
-        border-radius: 999px;
-        padding: 0.25rem 0.7rem;
-        font-size: 0.8rem;
-        color: #4d463e;
-      }
-      .cta {
-        display: inline-flex;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        margin-top: 1.5rem;
-      }
-      .cta a {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.55rem 0.95rem;
-        border-radius: 0.65rem;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9rem;
-      }
-      .cta .primary {
-        background: var(--accent);
-        color: #fff;
-      }
-      .cta .secondary {
-        border: 1px solid var(--accent);
-        color: var(--accent);
-        background: transparent;
-      }
-        @view-transition { navigation: auto; }
+<head>
+  <meta charset="utf-8"/>
+  <title>FounderCRM — The CRM you never have to update</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Case study: FounderCRM, a CRM for founder-led sales whose AI suggestions cite real records and never send without confirmation. Built by David Preziuso."/>
+  <meta property="og:title" content="FounderCRM — case study by David Preziuso"/>
+  <meta property="og:description" content="The CRM you never have to update: next actions grounded in real records, with nothing sent without the founder's confirmation."/>
+  <meta property="og:image" content="https://david-preziuso.github.io/case-studies/foundercrm/shots/02-home.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml"/>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #1c1915;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #f4efe6;
+    }
+    .site-back {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 253, 248, 0.96);
+      border-bottom: 1px solid #e6dfd3;
+      padding: 10px 18px;
+    }
+    .site-back a {
+      color: #245c84;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .doc {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      background: #fff;
+      border-left: 1px solid #ebe4d8;
+      border-right: 1px solid #ebe4d8;
+      min-height: 100vh;
+    }
+    h1, h2, h3 {
+      font-family: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-weight: 600;
+      color: #14202b;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.35rem); margin: 0 0 0.4rem; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.35rem, 2.5vw, 1.6rem); margin: 0 0 0.55rem; }
+    h3 { font-size: 1.1rem; margin: 1.35rem 0 0.45rem; }
+    p { margin: 0 0 0.85rem; max-width: 68ch; color: #2c2823; }
+    a { color: #245c84; }
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #245c84;
+      font-weight: 650;
+      margin: 0 0 0.55rem;
+    }
+    .lede { font-size: 1.12rem; line-height: 1.4; color: #14202b; max-width: 40ch; }
+    .rule { height: 3px; width: 64px; background: #245c84; margin: 0.75rem 0 1.1rem; }
+    section { margin: 0 0 2.25rem; padding: 0; }
+    section.break {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e6dfd3;
+    }
+    .path {
+      margin: 1rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .path article, .decisions article {
+      background: #f3f1ec;
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+    .path strong, .decisions strong {
+      display: block;
+      color: #245c84;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .path p, .decisions p { margin: 0; font-size: 0.92rem; max-width: none; color: #1c1915; }
+    .decisions strong { text-transform: none; letter-spacing: 0; font-size: 0.98rem; }
+    figure { margin: 0.75rem 0 1.15rem; }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e4dfd6;
+      border-radius: 8px;
+      background: #faf8f4;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.15rem;
+      align-items: start;
+      margin: 0.75rem 0 1rem;
+    }
+    .split figure { margin: 0; }
+    .split p { max-width: none; }
+    figcaption {
+      font-size: 0.88rem;
+      color: #3f3a34;
+      margin-top: 0.45rem;
+      line-height: 1.45;
+      max-width: 68ch;
+    }
+    figcaption strong { color: #14202b; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.85rem 0 1rem;
+    }
+    .stats div {
+      background: #17324a;
+      color: #f4efe6;
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+    .stats b {
+      display: block;
+      font-family: Palatino, Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .stats span { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: #d3e0ea; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid #e6e1d8;
+      vertical-align: top;
+    }
+    th {
+      color: #245c84;
+      font-weight: 650;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    th:first-child, td:first-child { width: 28%; }
+    ul { margin: 0.25rem 0 0.9rem; padding-left: 1.2em; max-width: 68ch; }
+    li { margin: 0 0 0.35rem; color: #2c2823; }
+    .decisions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .close { margin-top: 0.5rem; }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: #f3f1ec;
+      padding: 0.08rem 0.3rem;
+      border-radius: 5px;
+    }
+    pre {
+      background: #f3f1ec;
+      border: 1px solid #e6e1d8;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      overflow-x: auto;
+      margin: 0.5rem 0 0.9rem;
+    }
+    pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.55; }
+    .tldr {
+      margin: 0 0 1.6rem;
+      padding: 1.1rem 1.25rem 1.2rem;
+      background: #fffdf8;
+      border: 1px solid #e3dccf;
+      border-left: 4px solid #245c84;
+      border-radius: 12px;
+    }
+    .tldr .kicker { margin: 0 0 0.6rem; }
+    .tldr dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.55rem 1rem; margin: 0; }
+    .tldr dt { font-weight: 650; font-size: 0.9rem; color: #14202b; }
+    .tldr dd { margin: 0; font-size: 0.95rem; }
+    .tldr ul { margin: 0; padding-left: 1.1rem; }
+    .tldr li { margin-bottom: 0.3rem; }
+    .tldr .note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #5b554d; max-width: none; }
+    @media (max-width: 720px) {
+      .doc { padding: 1.35rem 1rem 2.75rem; border: 0; }
+      .path, .decisions, .stats, .split { grid-template-columns: minmax(0, 1fr); }
+      th:first-child, td:first-child { width: auto; }
+    }
+    @media (max-width: 640px) { .tldr dl { grid-template-columns: 1fr; gap: 0.2rem; } .tldr dd { margin-bottom: 0.6rem; } }
+    @view-transition { navigation: auto; }
     ::view-transition-group(*) { animation-duration: 0.28s; }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   </style>
-    <script type="application/ld+json">
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -177,86 +233,220 @@
   }
   </script>
 </head>
-  <body>
-    <div class="bar">
-      <a href="../../index.html#projects">← Back to David Preziuso</a>
+<body>
+
+  <div class="site-back">
+    <a href="../../index.html#projects">← Back to David Preziuso</a>
+  </div>
+
+<div class="doc">
+<section>
+  <p class="kicker">Portfolio case study</p>
+  <h1 style="view-transition-name: foundercrm-title">FounderCRM</h1>
+  <p class="lede">The CRM you never have to update.</p>
+  <div class="rule"></div>
+  <aside class="tldr" aria-label="Summary">
+    <p class="kicker">At a glance</p>
+    <dl>
+      <dt>The problem</dt>
+      <dd>Founders selling for themselves lose deals when follow-ups slip. The CRM only knows what someone remembered to type, so the pipeline is always a week behind the inbox.</dd>
+      <dt>What I built</dt>
+      <dd>A full-stack CRM, end to end: a daily briefing, contacts, a kanban pipeline, an inbox, a calendar and task list, and an assistant. Recommendations come from the email, deals, tasks, and meetings already stored.</dd>
+      <dt>Stack</dt>
+      <dd>Angular 19 · Java 21 / Spring Boot 3.5 · PostgreSQL 16 + Flyway · Gmail and Google Calendar adapters · OpenAI with a local fallback</dd>
+      <dt>Key decisions</dt>
+      <dd>
+        <ul>
+          <li><strong>The next action is the product.</strong> Home opens on what to do, not on a database.</li>
+          <li><strong>Every suggestion cites a record.</strong> Each priority action shows the sentence it came from.</li>
+          <li><strong>Pending until you accept.</strong> A stage change or follow-up happens only when the founder presses the button.</li>
+          <li><strong>A demo never pretends to deliver.</strong> Without Gmail, Send is disabled and a draft says “It was not sent.”</li>
+        </ul>
+      </dd>
+    </dl>
+    <p class="note">The walkthrough below is the seeded demo workspace with the mock AI provider and no Google connection, so every screen can be reproduced from the repository.</p>
+  </aside>
+  <p>FounderCRM is a database-backed CRM for early-stage founders and small B2B sales teams doing founder-led sales. The job is not a complete contact database. It is keeping every relationship and open deal moving with a clear next step.</p>
+  <p><strong>The problem.</strong> A founder’s pipeline lives in their inbox. A prospect writes “Can we schedule a demo next Thursday?” and the deal card still says Qualified until someone updates it by hand. Traditional CRMs reward data entry. Founders don’t have time for it.</p>
+  <p><strong>The solution.</strong> FounderCRM reads the conversations already on file and turns them into a short list of proposed actions: reply to this person, move this deal, prepare for this meeting. Each one quotes the message behind it. The founder accepts, dismisses, or edits. Nothing changes the pipeline or leaves the workspace without that click.</p>
+  <p>This walkthrough follows one deal through the Lumenpath demo workspace: <strong>Northstar platform rollout</strong>, a $48,000 opportunity with Olivia Chen, VP Operations at Northstar Labs. Screenshots are from the running app at 1440×900 and twice the device resolution. The companies and people are fictional seed data.</p>
+  <div class="path">
+    <article><p><strong>1. Brief</strong> Sign in and see what needs a decision today.</p></article>
+    <article><p><strong>2. Respond</strong> Read the thread and draft a reply from it.</p></article>
+    <article><p><strong>3. Update</strong> Accept the stage change and the follow-up the email implies.</p></article>
+    <article><p><strong>4. Follow through</strong> See the deal, contact, tasks, and assistant agree.</p></article>
+  </div>
+  <p class="kicker" style="margin-top:14px">Ten steps in the Northstar demo</p>
+  <div class="path">
+    <article><p><strong>Brief</strong> 1. Sign in. 2. Home briefing.</p></article>
+    <article><p><strong>Respond</strong> 3. Open the thread. 4. Draft a reply. 5. Save the draft.</p></article>
+    <article><p><strong>Update</strong> 6. Move the deal. 7. Create the follow-up.</p></article>
+    <article><p><strong>Follow through</strong> 8. Pipeline. 9. Contact record. 10. Tasks, meetings, and the assistant.</p></article>
+  </div>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 1 — Brief</p>
+  <h2>Start from what needs a decision</h2>
+  <h3>1. Sign in</h3>
+  <figure>
+    <img src="shots/01-sign-in.png" alt="FounderCRM sign-in page with the headline “The CRM you never have to update” and a Try the demo button."/>
+    <figcaption><strong>Try the demo.</strong> One button signs into the seeded Lumenpath workspace as Alex Rivera, the founder. It needs no Gmail or OpenAI key. The session is an HttpOnly cookie. The browser never holds the token.</figcaption>
+  </figure>
+  <h3>2. Home briefing</h3>
+  <figure>
+    <img src="shots/02-home.png" alt="Home dashboard with open pipeline $382,500, 13 active deals, 2 overdue follow-ups, 5 meetings, and a list of priority actions."/>
+    <figcaption><strong>Good afternoon, Alex.</strong> Open pipeline $382,500 across 13 active deals, 2 overdue follow-ups, and 5 meetings in the next 7 days. Priority actions are “Pending until you accept them.” Two of them are about Northstar: <em>Follow up with Olivia Chen</em> and <em>Move Northstar platform rollout to Meeting Scheduled</em>. Both quote the same sentence from her last email.</figcaption>
+  </figure>
+  <p>The briefing is not a model guess. A recommendation engine runs deterministic rules over stored mail, opportunities, tasks, and events. An inbound message with no reply becomes a follow-up. A phrase like “schedule a demo” is a meeting-request signal, and if the deal is behind that stage, it becomes a stage suggestion. Suggestions are de-duplicated per workspace and stay pending until someone decides.</p>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 2 — Respond</p>
+  <h2>The conversation is the record</h2>
+  <h3>3. Open the thread</h3>
+  <figure>
+    <img src="shots/03-inbox.png" alt="Inbox with the Northstar demo thread open: four messages between Alex Rivera and Olivia Chen, and a context panel showing the deal is Qualified."/>
+    <figcaption><strong>Northstar demo, four messages.</strong> Alex’s intro, Olivia’s question about onboarding, Alex’s answer, and her reply: “Sounds good. Can we schedule a demo next Thursday?” The panel on the right links the contact and the deal, which still reads <strong>Qualified</strong>. The page header says it plainly: “Demo mailbox. Nothing here is delivered outside FounderCRM.”</figcaption>
+  </figure>
+  <h3>4. Draft a reply</h3>
+  <figure>
+    <img src="shots/04-draft.png" alt="Draft follow-up dialog with a subject and message that quotes Olivia’s question. Send is disabled."/>
+    <figcaption><strong>A draft, written from the thread.</strong> The message quotes Olivia’s question back so the founder can see what it is answering. Every field is editable. The note under the message reads “Demo mode can copy or save this draft. It will not send email.” and <strong>Send is disabled</strong> because no Gmail account with send permission is connected.</figcaption>
+  </figure>
+  <h3>5. Save the draft</h3>
+  <figure>
+    <img src="shots/05-draft-saved.png" alt="The thread now ends with an outbound message marked DRAFT, and a toast reading “Draft saved in FounderCRM. It was not sent.”"/>
+    <figcaption><strong>“Draft saved in FounderCRM. It was not sent.”</strong> The reply joins the thread as <code>OUTBOUND · DRAFT</code>, not SENT. The API enforces the same rule as the button: a send request needs <code>confirm=true</code> and a Gmail connection with the send scope, or it returns <code>422 SEND_UNAVAILABLE</code> and nothing is marked sent.</figcaption>
+  </figure>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 3 — Update</p>
+  <h2>Accept what the email already said</h2>
+  <h3>6. Move the deal</h3>
+  <figure>
+    <img src="shots/06-stage-move.png" alt="Home after pressing Move: the Northstar stage suggestion is gone, the pipeline shows 2 deals in Meeting Scheduled, and Recent activity shows Moved to Meeting Scheduled."/>
+    <figcaption><strong>One click: Qualified → Meeting Scheduled.</strong> After <em>Move</em>, the toast reads “Recommendation applied.” The suggestion leaves the list, the pipeline bars shift (Qualified 3 → 2, Meeting Scheduled 1 → 2), and Recent activity records the change above the saved draft. Open pipeline is unchanged at $382,500 because both stages are open.</figcaption>
+  </figure>
+  <p>Accepting a stage recommendation calls the same stage-change service as dragging the card on the board, so there is one code path for moving a deal. The engine only suggests forward moves on open deals, or Closed Lost when the message says so (“not a fit”, “chose another”). Older, weaker signals never suggest moving a deal backward.</p>
+  <h3>7. Create the follow-up</h3>
+  <figure>
+    <img src="shots/07-follow-up.png" alt="Home after pressing Do it on the Olivia follow-up: Recent activity shows Follow-up created, and Coming up lists Follow up with Olivia Chen at Northstar Labs as a task."/>
+    <figcaption><strong>The follow-up becomes a task.</strong> <em>Do it</em> on “Follow up with Olivia Chen” creates a task due the next day. It appears in Coming up beside the Northstar demo meeting, and Recent activity now reads: draft saved, moved to Meeting Scheduled, follow-up created.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Recommendation</th><th>What accepting it does</th></tr></thead>
+    <tbody>
+      <tr><td>Stage update</td><td>Moves the deal through the same service as the board. The activity log records old and new stage.</td></tr>
+      <tr><td>Follow-up, task, prepare meeting</td><td>Creates a task linked to the contact and deal, due on the suggested date.</td></tr>
+      <tr><td>Clarify date</td><td>A vague deadline (“early December”) is not guessed. The founder must pick a date or the API rejects it.</td></tr>
+      <tr><td>Dismiss</td><td>Records the decision. The same suggestion is not raised again for the same evidence.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 4 — Follow through</p>
+  <h2>Every screen tells the same story</h2>
+  <h3>8. Pipeline</h3>
+  <figure>
+    <img src="shots/08-deals.png" alt="Deals kanban board with Northstar platform rollout, $48,000, now in the Meeting Scheduled column."/>
+    <figcaption><strong>Northstar platform rollout is in Meeting Scheduled.</strong> The column now holds 2 deals worth $75,500; Qualified is down to 2 deals worth $34,000. Nobody dragged the card. The board is the same data the briefing changed. Copperline’s card carries a “Quiet 14+ days” flag, the stale rule applied to any open deal with no activity for two weeks.</figcaption>
+  </figure>
+  <h3>9. Contact record</h3>
+  <figure>
+    <img src="shots/09-contact.png" alt="Olivia Chen contact page: opportunity in Meeting Scheduled, open follow-up task, Northstar demo meeting, relationship summary, and a timeline with Follow-up created, Moved to Meeting Scheduled, and Draft saved."/>
+    <figcaption><strong>Olivia Chen, after the run.</strong> The opportunity reads Meeting Scheduled. Tasks and meetings list the open follow-up and the Northstar demo on Dec 7. The timeline, newest first: follow-up created, Qualified → Meeting Scheduled, draft saved. The relationship summary names its signals (“an interest signal, a meeting request”) and says it was “Generated by the mock assistant from stored activity only.”</figcaption>
+  </figure>
+</section>
+
+<section class="break">
+  <h3>10. Tasks, meetings, and the assistant</h3>
+  <figure>
+    <img src="shots/10-tasks.png" alt="Calendar Tasks tab with Overdue, Open, and Upcoming meetings columns. The new Olivia follow-up is in Open; the Northstar demo is first under Upcoming meetings, marked FounderCRM only."/>
+    <figcaption><strong>Tasks view.</strong> Overdue (2), Open (7, including the new Olivia follow-up), and Upcoming meetings (5). The Northstar demo is first, labeled <strong>FounderCRM only</strong>: it is stored locally and was not written to Google, because Calendar is not connected.</figcaption>
+  </figure>
+  <div class="split">
+    <figure>
+      <img src="shots/11-new-meeting.png" alt="Schedule meeting dialog explaining it saves in FounderCRM and is sent to Google only when Calendar is connected and after confirmation. The button reads Confirm and save."/>
+    </figure>
+    <div>
+      <p><strong>Confirm and save.</strong> Scheduling a meeting says where it will go before it goes there: “This saves in FounderCRM. It is sent to Google only when Calendar is connected, and only after you confirm.”</p>
+      <p>With Calendar connected, the event is created remotely first. If Google fails, nothing is saved locally, so the two calendars never disagree.</p>
     </div>
-    <main>
-      <p class="kicker">Case study</p>
-      <h1 style="view-transition-name: foundercrm-title">FounderCRM</h1>
-      <p class="tagline">The CRM you never have to update.</p>
-      <div class="rule"></div>
+  </div>
+  <figure>
+    <img src="shots/12-assistant.png" alt="Ask FounderCRM answering What should I focus on today with meetings to prepare, open tasks, and upcoming meetings, plus quick-action chips. Provider: mock."/>
+    <figcaption><strong>“What should I focus on today?”</strong> The answer is built from the records loaded for the question: meetings to prepare, open tasks, and the week’s meetings, including the Northstar demo. Suggested actions under the answer open the contact where one is attached. The footer reads <strong>Provider: mock</strong>. The page header sets the rule: “Suggestions are not actions until you confirm them.”</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Step</th><th>What this run shows</th></tr></thead>
+    <tbody>
+      <tr><td>Evidence</td><td>Olivia’s sentence “Can we schedule a demo next Thursday?” is quoted on Home, in the draft, and in the contact summary.</td></tr>
+      <tr><td>Reply</td><td>A draft saved in FounderCRM. Send stayed disabled. Nothing was emailed.</td></tr>
+      <tr><td>Pipeline</td><td>Qualified → Meeting Scheduled, applied only after the founder pressed Move.</td></tr>
+      <tr><td>Follow-up</td><td>A task created from the recommendation, linked to Olivia and the deal.</td></tr>
+      <tr><td>Calendar</td><td>The Northstar demo is stored in FounderCRM only. Nothing was written to Google.</td></tr>
+    </tbody>
+  </table>
+</section>
 
-      <p>
-        FounderCRM is a database-backed CRM for early-stage founders and small B2B sales teams doing
-        founder-led sales. The job is not a complete contact database—it’s keeping every relationship
-        and open deal moving with a clear next step.
-      </p>
+<section class="break">
+  <p class="kicker">Architecture</p>
+  <h2>What is actually running</h2>
+  <p>FounderCRM is a modular monolith. The Angular app talks to one Spring Boot API, and PostgreSQL is the system of record. There is no separate cache, queue, or microservice. AI, mail, and calendar each sit behind an interface with a live adapter and a demo adapter, so the product works the same way with or without credentials.</p>
+  <table>
+    <thead><tr><th>Piece</th><th>In this repository</th></tr></thead>
+    <tbody>
+      <tr><td>Product UI</td><td>Angular 19, Tailwind CSS, Angular CDK for drag-and-drop. Home, Contacts, Deals, Inbox, Calendar, Ask, Settings.</td></tr>
+      <tr><td>API</td><td>Java 21 and Spring Boot 3.5. Controllers return records, not JPA entities. OpenAPI docs at <code>/swagger-ui.html</code>.</td></tr>
+      <tr><td>Database</td><td>PostgreSQL 16. Schema created by Flyway; Hibernate validates and never alters it. Each workspace owns its own pipeline stages.</td></tr>
+      <tr><td>Auth</td><td>HttpOnly session cookie with a signed JWT. Writes require an <code>X-FounderCRM</code> header as the CSRF check. Passwords are BCrypt hashes.</td></tr>
+      <tr><td>AI</td><td><code>SalesAi</code> boundary. <code>MockSalesAi</code> by default; <code>OpenAiSalesAi</code> only when a key is set. Prompts mark email text as untrusted and forbid claiming an external action ran.</td></tr>
+      <tr><td>Mail and calendar</td><td><code>GmailClient</code> and <code>GoogleCalendarClient</code> behind <code>RemoteMailbox</code> and <code>RemoteCalendar</code>. OAuth tokens are encrypted with AES-GCM and never reach the browser.</td></tr>
+    </tbody>
+  </table>
+</section>
 
-      <h2>The problem</h2>
-      <p>
-        Founders selling for themselves lose deals when follow-ups slip, notes live in inboxes, and
-        the CRM only reflects what someone remembered to type. Traditional CRMs reward data entry.
-        FounderCRM rewards next actions grounded in records that already exist.
-      </p>
+<section class="break">
+  <h2>Key engineering decisions</h2>
+  <div class="decisions">
+    <article><p><strong>Rules before models.</strong> Recommendations come from deterministic rules over stored records, so the same inbox always produces the same briefing. A model can write prose; it does not decide what is urgent.</p></article>
+    <article><p><strong>One path for every change.</strong> Accepting a stage suggestion and dragging a card call the same service and write the same activity record.</p></article>
+    <article><p><strong>Workspace isolation.</strong> Every query is scoped to the caller’s workspace. Another workspace’s id returns 403; a missing record inside your own returns 404.</p></article>
+    <article><p><strong>Confirmation is enforced by the API.</strong> Send and calendar create require <code>confirm=true</code>. The disabled button is a hint; the 422 is the rule.</p></article>
+    <article><p><strong>Scoped mail sync.</strong> Gmail sync queries only prospect addresses, drops messages that match no prospect, and skips provider ids already stored. An expired token marks the connection, not the request, as failed.</p></article>
+    <article><p><strong>No invented dates.</strong> “Let’s reconnect early December” becomes a request to pick a date, not a guessed deadline.</p></article>
+  </div>
+  <h3>What this demo does not claim</h3>
+  <ul>
+    <li><strong>The AI</strong> in these screenshots is the mock provider: rules and templates over stored records. The OpenAI adapter exists and is used only when <code>AI_PROVIDER=openai</code> and a key are set.</li>
+    <li><strong>Email</strong> is seeded demo mail. No message was sent. Send works only with a connected Gmail account that granted the send scope.</li>
+    <li><strong>Calendar</strong> events are stored in FounderCRM only. Google Calendar is written only when connected and confirmed.</li>
+    <li><strong>The companies and people</strong> are fictional seed data, not customers.</li>
+  </ul>
+  <h3>Tested</h3>
+  <p>An integration test boots the API against PostgreSQL and walks registration, workspace isolation, prospect edits, stage changes, recommendation acceptance, dashboard totals, task completion, demo sync, unmatched-mail filtering, and an expired Gmail token. Unit tests cover the stage-signal detector, follow-up date parsing, CSV quoting, and email-to-prospect matching.</p>
+</section>
 
-      <h2>What it does</h2>
-      <div class="grid">
-        <div class="card">
-          <strong>Command center</strong>
-          Home priorities, contacts, deals, inbox, and calendar in one workspace.
-        </div>
-        <div class="card">
-          <strong>Pipeline that moves</strong>
-          Kanban deals with drag-and-drop stages, tasks, meetings, and follow-up reminders.
-        </div>
-        <div class="card">
-          <strong>Grounded AI</strong>
-          Recommendations and an assistant that cite stored records—no invented lead scores.
-        </div>
-        <div class="card">
-          <strong>Confirm before send</strong>
-          Email and calendar writes only leave the workspace when the founder confirms.
-        </div>
-      </div>
+<section class="break">
+  <p class="kicker">Run it yourself</p>
+  <h2>The same demo, on your machine</h2>
+  <p>Every screen above comes from the seeded workspace. No Google or OpenAI credentials are needed. With Docker, JDK 21, and Node 20:</p>
+  <pre><code>git clone https://github.com/david-preziuso/FounderCRM
+cd FounderCRM
+docker compose up -d                 # PostgreSQL on port 5434
+(cd backend &amp;&amp; mvn spring-boot:run)  # API on port 8088
+(cd frontend &amp;&amp; npm install &amp;&amp; npm start)</code></pre>
+  <p>Open <code>http://127.0.0.1:4200</code> and choose <strong>Try the demo</strong>. The full setup, environment variables, and Gmail, Calendar, and OpenAI configuration are in the <a href="https://github.com/david-preziuso/FounderCRM">repository README</a>.</p>
+  <div class="close">
+    <h2>What FounderCRM demonstrates</h2>
+    <p>FounderCRM shows how a full-stack application can keep a sales pipeline current from the conversations a founder already has: one briefing that quotes its evidence, a reply drafted from the thread, a stage change and follow-up applied with a click, and a deal, contact, task list, and assistant that all agree afterward. Nothing is sent, scheduled externally, or moved without the founder’s confirmation.</p>
+    <p class="lede">FounderCRM helps founders spend less time updating a CRM and more time talking to customers.</p>
+  </div>
+</section>
+</div>
 
-      <h2>Product principles</h2>
-      <ul>
-        <li>The next action is the point of the product, not a complete database.</li>
-        <li>Every suggestion is traceable to a real record.</li>
-        <li>Nothing leaves the workspace without the founder’s confirmation.</li>
-        <li>A demo never pretends to be a real delivery.</li>
-        <li>A relationship or deal without a next step is stalled.</li>
-      </ul>
-
-      <h2>Stack</h2>
-      <div class="stack">
-        <span class="pill">Angular 19</span>
-        <span class="pill">TypeScript</span>
-        <span class="pill">Java 21</span>
-        <span class="pill">Spring Boot</span>
-        <span class="pill">PostgreSQL</span>
-        <span class="pill">Flyway</span>
-        <span class="pill">Gmail / Calendar adapters</span>
-      </div>
-
-      <h2>Demo</h2>
-      <p>
-        The app ships with a seeded demo workspace (prospects, opportunities, email threads,
-        meetings, tasks, and AI recommendations) so you can review a briefing, accept a suggested
-        stage change, and ask what to do today without Google or OpenAI credentials.
-      </p>
-      <p>
-        Live hosted demos are available on request—happy to walk through the product or spin up a
-        private session.
-      </p>
-
-      <div class="cta">
-        <a class="primary" href="mailto:20davidpreziuso@gmail.com?subject=FounderCRM%20demo%20request"
-          >Request a demo</a
-        >
-        <a class="secondary" href="../../index.html#projects">Back to projects</a>
-      </div>
-    </main>
-  </body>
+</body>
 </html>
