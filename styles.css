@@ -1073,21 +1073,69 @@ main {
   }
 }
 
-/* Scroll reveal (script.js adds .reveal only to elements below the fold) */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+/* Section transitions. The hero rises in on load (pure CSS, so it also plays
+   without JS); the other sections and their contents fade up as they scroll
+   into view (script.js adds .reveal-section / .reveal, then removes them). */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
+.about-photo,
+.about-heading,
+.about-copy,
+.about-tags,
+.about-actions {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-heading {
+  animation-delay: 0.1s;
+}
+
+.about-copy {
+  animation-delay: 0.22s;
+}
+
+.about-tags {
+  animation-delay: 0.32s;
+}
+
+.about-actions {
+  animation-delay: 0.4s;
+}
+
+.reveal-section {
+  opacity: 0;
+  transition: opacity 1s ease var(--reveal-delay, 0ms);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal-section.is-visible,
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
 @media print {
+  .about-photo,
+  .about-heading,
+  .about-copy,
+  .about-tags,
+  .about-actions {
+    animation: none;
+  }
+
+  .reveal-section,
   .reveal {
     opacity: 1;
     transform: none;
@@ -1103,10 +1151,23 @@ main {
     animation: none;
   }
 
+  /* Reduced motion: keep the fades, drop the movement */
   .reveal {
-    opacity: 1;
     transform: none;
-    transition: none;
+  }
+
+  .about-photo,
+  .about-heading,
+  .about-copy,
+  .about-tags,
+  .about-actions {
+    animation-name: fade-in;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 
