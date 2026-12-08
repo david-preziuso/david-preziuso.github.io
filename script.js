@@ -253,21 +253,13 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 })();
 
 // Fade each section in as it scrolls into view, with its contents rising in
-// one after another. Content stays visible without JS or IntersectionObserver.
-// With reduced motion, things only fade (styles.css drops the movement).
+// one after another (styles.css holds the animations). Content stays visible
+// without JS or IntersectionObserver.
 
 (() => {
   if (!("IntersectionObserver" in window)) return;
 
   const STAGGER_MS = 110;
-  const sections = document.querySelectorAll("main > section:not(.about), .site-footer");
-  const items = [
-    ".section-header",
-    ".projects-grid > .project-card",
-    ".timeline > .timeline-item",
-    ".contact-block > *",
-  ];
-
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -279,35 +271,31 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     { threshold: 0.12 }
   );
 
-  const pending = [];
-  function reveal(el, kind, delay) {
-    // Hide instantly: without this the browser would animate the hiding itself
-    el.style.transition = "none";
-    el.classList.add(kind);
+  const targets = [];
+  function reveal(el, delay = 0) {
+    el.classList.add("reveal");
     el.style.setProperty("--reveal-delay", `${delay}ms`);
-    pending.push(el);
-    // Once it has faded in, drop the classes so hover effects work as before
-    el.addEventListener("transitionend", function done(event) {
-      if (event.target !== el || event.propertyName !== "opacity") return;
-      if (!el.classList.contains("is-visible")) return;
-      el.classList.remove(kind, "is-visible");
-      el.style.removeProperty("--reveal-delay");
-      el.removeEventListener("transitionend", done);
-    });
+    targets.push(el);
+    observer.observe(el);
   }
 
-  sections.forEach((section) => reveal(section, "reveal-section", 0));
-  items.forEach((selector) => {
-    document.querySelectorAll(selector).forEach((el) => {
-      const siblings = [...el.parentElement.children].filter((c) => c.matches(selector));
-      // Headers lead; cards and list items follow in order
-      const order = selector === ".section-header" ? 0 : siblings.indexOf(el) + 1;
-      reveal(el, "reveal", Math.min(order, 5) * STAGGER_MS);
-    });
-  });
-  void document.body.offsetHeight; // apply the hidden state before turning transitions back on
-  pending.forEach((el) => {
-    el.style.transition = "";
-    observer.observe(el);
-  });
+  // One layer: headers and items animate; sections themselves don't fade
+  document.querySelectorAll(".section-header, .site-footer").forEach((el) => reveal(el));
+  // Cards and list items follow their section's header, counted per container
+  document.querySelectorAll(".projects-grid, .timeline, .contact-block").forEach((parent) =>
+    [...parent.children].forEach((el, i) => reveal(el, Math.min(i + 1, 5) * STAGGER_MS))
+  );
+
+  // Arriving through a page transition (e.g. back from a case study), skip the
+  // reveal: the transition is the animation, and the shared project title has to
+  // morph onto a visible card. This fires before the page scrolls to #projects.
+  window.addEventListener(
+    "pagereveal",
+    (event) => {
+      if (!event.viewTransition) return;
+      observer.disconnect();
+      targets.forEach((el) => el.classList.remove("reveal"));
+    },
+    { once: true }
+  );
 })();

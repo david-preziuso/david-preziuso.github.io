@@ -20,6 +20,8 @@
   --radius-md: 0.75rem;
   --radius-pill: 999px;
   --nav-height: 72px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-duration: 0.9s;
 }
 
 *,
@@ -220,16 +222,14 @@ main {
 
 /* About (top bio) */
 
-.about {
-  padding-top: 2.5rem;
-  padding-bottom: 3.5rem;
-}
-
-/* Generative background behind the hero (hero-constellation.js). The canvas is
-   transparent until the script draws, so the hero looks the same without it. */
+/* position/isolation host the generative background (hero-constellation.js).
+   The canvas is transparent until the script draws, so the hero looks the same
+   without it. */
 .about {
   position: relative;
   isolation: isolate;
+  padding-top: 2.5rem;
+  padding-bottom: 3.5rem;
 }
 
 .hero-constellation {
@@ -1074,12 +1074,13 @@ main {
 }
 
 /* Section transitions. The hero rises in on load (pure CSS, so it also plays
-   without JS); the other sections and their contents fade up as they scroll
-   into view (script.js adds .reveal-section / .reveal, then removes them). */
+   without JS). script.js marks section headers, cards, list items and the footer
+   .reveal and adds .is-visible as each scrolls into view; --reveal-delay
+   staggers them. */
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(var(--rise, 24px));
   }
 }
 
@@ -1088,57 +1089,38 @@ main {
 .about-copy,
 .about-tags,
 .about-actions {
-  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
 }
 
 .about-heading {
-  animation-delay: 0.1s;
+  --reveal-delay: 100ms;
 }
 
 .about-copy {
-  animation-delay: 0.22s;
+  --reveal-delay: 220ms;
 }
 
 .about-tags {
-  animation-delay: 0.32s;
+  --reveal-delay: 320ms;
 }
 
 .about-actions {
-  animation-delay: 0.4s;
-}
-
-.reveal-section {
-  opacity: 0;
-  transition: opacity 1s ease var(--reveal-delay, 0ms);
+  --reveal-delay: 400ms;
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(48px);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  --rise: 48px;
 }
 
-.reveal-section.is-visible,
 .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+  animation: rise-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) backwards;
 }
 
-@media print {
-  .about-photo,
-  .about-heading,
-  .about-copy,
-  .about-tags,
-  .about-actions {
-    animation: none;
-  }
-
-  .reveal-section,
-  .reveal {
-    opacity: 1;
-    transform: none;
+/* Only the hidden state is screen-only, so print shows everything and leaving
+   print preview doesn't restart the animations */
+@media screen {
+  .reveal:not(.is-visible) {
+    opacity: 0;
   }
 }
 
@@ -1151,23 +1133,10 @@ main {
     animation: none;
   }
 
-  /* Reduced motion: keep the fades, drop the movement */
+  /* Keep the fades, drop the movement */
+  :root,
   .reveal {
-    transform: none;
-  }
-
-  .about-photo,
-  .about-heading,
-  .about-copy,
-  .about-tags,
-  .about-actions {
-    animation-name: fade-in;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
+    --rise: 0px;
   }
 }
 
