@@ -251,3 +251,48 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   window.addEventListener("resize", update);
   update();
 })();
+
+// Fade sections up into place as they scroll into view. Content stays visible
+// without JS, without IntersectionObserver, and with reduced motion.
+
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const STAGGER_MS = 90;
+  const groups = [
+    ".section-header",
+    ".projects-grid > .project-card",
+    ".timeline > .timeline-item",
+    ".contact-block > *",
+  ];
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+  );
+
+  groups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      // Leave anything already on screen alone, so nothing flashes on load
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      const siblings = [...el.parentElement.children].filter((c) => c.matches(selector));
+      el.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(el), 4) * STAGGER_MS}ms`);
+      el.classList.add("reveal");
+      // Once it has arrived, drop the classes so hover effects work as before
+      el.addEventListener("transitionend", function done(event) {
+        if (event.target !== el || event.propertyName !== "opacity") return;
+        el.classList.remove("reveal", "is-visible");
+        el.style.removeProperty("--reveal-delay");
+        el.removeEventListener("transitionend", done);
+      });
+      observer.observe(el);
+    });
+  });
+})();
