@@ -252,15 +252,16 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   update();
 })();
 
-// Fade sections up into place as they scroll into view. Content stays visible
-// without JS, without IntersectionObserver, and with reduced motion.
+// Fade each section in as it scrolls into view, with its contents rising in
+// one after another. Content stays visible without JS or IntersectionObserver.
+// With reduced motion, things only fade (styles.css drops the movement).
 
 (() => {
   if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const STAGGER_MS = 90;
-  const groups = [
+  const STAGGER_MS = 110;
+  const sections = document.querySelectorAll("main > section:not(.about), .site-footer");
+  const items = [
     ".section-header",
     ".projects-grid > .project-card",
     ".timeline > .timeline-item",
@@ -275,24 +276,38 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         observer.unobserve(entry.target);
       });
     },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+    { threshold: 0.12 }
   );
 
-  groups.forEach((selector) => {
-    document.querySelectorAll(selector).forEach((el) => {
-      // Leave anything already on screen alone, so nothing flashes on load
-      if (el.getBoundingClientRect().top < window.innerHeight) return;
-      const siblings = [...el.parentElement.children].filter((c) => c.matches(selector));
-      el.style.setProperty("--reveal-delay", `${Math.min(siblings.indexOf(el), 4) * STAGGER_MS}ms`);
-      el.classList.add("reveal");
-      // Once it has arrived, drop the classes so hover effects work as before
-      el.addEventListener("transitionend", function done(event) {
-        if (event.target !== el || event.propertyName !== "opacity") return;
-        el.classList.remove("reveal", "is-visible");
-        el.style.removeProperty("--reveal-delay");
-        el.removeEventListener("transitionend", done);
-      });
-      observer.observe(el);
+  const pending = [];
+  function reveal(el, kind, delay) {
+    // Hide instantly: without this the browser would animate the hiding itself
+    el.style.transition = "none";
+    el.classList.add(kind);
+    el.style.setProperty("--reveal-delay", `${delay}ms`);
+    pending.push(el);
+    // Once it has faded in, drop the classes so hover effects work as before
+    el.addEventListener("transitionend", function done(event) {
+      if (event.target !== el || event.propertyName !== "opacity") return;
+      if (!el.classList.contains("is-visible")) return;
+      el.classList.remove(kind, "is-visible");
+      el.style.removeProperty("--reveal-delay");
+      el.removeEventListener("transitionend", done);
     });
+  }
+
+  sections.forEach((section) => reveal(section, "reveal-section", 0));
+  items.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      const siblings = [...el.parentElement.children].filter((c) => c.matches(selector));
+      // Headers lead; cards and list items follow in order
+      const order = selector === ".section-header" ? 0 : siblings.indexOf(el) + 1;
+      reveal(el, "reveal", Math.min(order, 5) * STAGGER_MS);
+    });
+  });
+  void document.body.offsetHeight; // apply the hidden state before turning transitions back on
+  pending.forEach((el) => {
+    el.style.transition = "";
+    observer.observe(el);
   });
 })();
