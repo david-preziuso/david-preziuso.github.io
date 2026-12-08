@@ -271,22 +271,31 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     { threshold: 0.12 }
   );
 
-  function reveal(el, delay = 0, fadeOnly = false) {
+  const targets = [];
+  function reveal(el, delay = 0) {
     el.classList.add("reveal");
-    if (fadeOnly) el.classList.add("reveal--fade");
     el.style.setProperty("--reveal-delay", `${delay}ms`);
+    targets.push(el);
     observer.observe(el);
   }
 
-  document
-    .querySelectorAll("main > section:not(.about), .site-footer")
-    .forEach((section) => reveal(section, 0, true));
-  document.querySelectorAll(".section-header").forEach((header) => reveal(header));
-  // Cards and list items follow their section's header in order
-  [".projects-grid > .project-card", ".timeline > .timeline-item", ".contact-block > *"].forEach(
-    (selector) =>
-      document
-        .querySelectorAll(selector)
-        .forEach((el, i) => reveal(el, Math.min(i + 1, 5) * STAGGER_MS))
+  // One layer: headers and items animate; sections themselves don't fade
+  document.querySelectorAll(".section-header, .site-footer").forEach((el) => reveal(el));
+  // Cards and list items follow their section's header, counted per container
+  document.querySelectorAll(".projects-grid, .timeline, .contact-block").forEach((parent) =>
+    [...parent.children].forEach((el, i) => reveal(el, Math.min(i + 1, 5) * STAGGER_MS))
+  );
+
+  // Arriving through a page transition (e.g. back from a case study), skip the
+  // reveal: the transition is the animation, and the shared project title has to
+  // morph onto a visible card. This fires before the page scrolls to #projects.
+  window.addEventListener(
+    "pagereveal",
+    (event) => {
+      if (!event.viewTransition) return;
+      observer.disconnect();
+      targets.forEach((el) => el.classList.remove("reveal"));
+    },
+    { once: true }
   );
 })();

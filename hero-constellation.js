@@ -253,6 +253,16 @@
   }
   if ("ResizeObserver" in window) new ResizeObserver(onResize).observe(section);
   else window.addEventListener("resize", onResize);
+  // A move to a screen with another pixel density changes no size, so watch it too
+  function watchDensity() {
+    var query = window.matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)");
+    if (!query.addEventListener) return;
+    query.addEventListener("change", function () {
+      onResize();
+      watchDensity();
+    }, { once: true });
+  }
+  watchDensity();
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop();
     else start();

@@ -1073,10 +1073,10 @@ main {
   }
 }
 
-/* Section transitions, screen only so print never hides anything. The hero
-   rises in on load (pure CSS, so it also plays without JS). script.js marks the
-   other sections and their contents .reveal and adds .is-visible as each scrolls
-   into view; --reveal-delay staggers them. */
+/* Section transitions. The hero rises in on load (pure CSS, so it also plays
+   without JS). script.js marks section headers, cards, list items and the footer
+   .reveal and adds .is-visible as each scrolls into view; --reveal-delay
+   staggers them. */
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -1084,52 +1084,43 @@ main {
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+.about-photo,
+.about-heading,
+.about-copy,
+.about-tags,
+.about-actions {
+  animation: rise-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
 }
 
+.about-heading {
+  --reveal-delay: 100ms;
+}
+
+.about-copy {
+  --reveal-delay: 220ms;
+}
+
+.about-tags {
+  --reveal-delay: 320ms;
+}
+
+.about-actions {
+  --reveal-delay: 400ms;
+}
+
+.reveal {
+  --rise: 48px;
+}
+
+.reveal.is-visible {
+  animation: rise-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+
+/* Only the hidden state is screen-only, so print shows everything and leaving
+   print preview doesn't restart the animations */
 @media screen {
-  .about-photo,
-  .about-heading,
-  .about-copy,
-  .about-tags,
-  .about-actions {
-    animation: rise-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) both;
-  }
-
-  .about-heading {
-    --reveal-delay: 100ms;
-  }
-
-  .about-copy {
-    --reveal-delay: 220ms;
-  }
-
-  .about-tags {
-    --reveal-delay: 320ms;
-  }
-
-  .about-actions {
-    --reveal-delay: 400ms;
-  }
-
-  .reveal {
-    --rise: 48px;
-  }
-
   .reveal:not(.is-visible) {
     opacity: 0;
-  }
-
-  .reveal.is-visible {
-    animation: rise-in var(--reveal-duration) var(--ease-out) var(--reveal-delay, 0ms) backwards;
-  }
-
-  .reveal--fade.is-visible {
-    animation-name: fade-in;
-    animation-duration: 1s;
   }
 }
 
