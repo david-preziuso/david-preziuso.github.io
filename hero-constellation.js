@@ -27,6 +27,8 @@
   var INTRO_MS = 2000;
   var NEIGHBORS = 5; // cursor lines
   var LINE_OPACITY = 0.4;
+  var LINE_FADE_PX = 320; // cursor lines fade out by this distance
+  var CAMERA = 3.2; // perspective distance; smaller exaggerates depth
   var FPS = 30; // ambient frame cap
 
   var section = document.getElementById("about");
@@ -54,6 +56,7 @@
     var c = Math.cos(t), s = Math.sin(t);
     return [c, 0, s, 0, 1, 0, -s, 0, c];
   }
+  var TILT_MATRIX = rotX(TILT);
 
   // Seeded random numbers, so the constellation looks the same on every visit
   var seed = 20261208;
@@ -105,8 +108,12 @@
 
   var M = new Float32Array(3 * D);
   var world = new Float32Array(count * 3);
-  // x = M(t) . phi for every point, with M(t) = (1 - t) M0 + t M1
+  // x = M(t) . phi for every point, with M(t) = (1 - t) M0 + t M1.
+  // Skipped once t stops changing (after the intro the result is fixed).
+  var lastT = -1;
   function transform(t) {
+    if (t === lastT) return;
+    lastT = t;
     for (var i = 0; i < 3 * D; i++) M[i] = (1 - t) * M0[i] + t * M1[i];
     for (var q = 0; q < count; q++) {
       var o = q * D;
@@ -122,15 +129,19 @@
     var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     return v || fallback;
   }
-  var baseColor = cssColor("--constellation", cssColor("--text-muted", "#9ca3af"));
+  var baseColor = cssColor("--constellation", "#94a3b8");
   var accentColor = cssColor("--accent", "#f97316");
 
   var width = 0, height = 0;
   var screenX = new Float32Array(count), screenY = new Float32Array(count);
   var pointer = null;
+  var dpr = 0;
 
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Resizing the canvas clears and reallocates it, so skip it when nothing changed
+    if (nextDpr === dpr && section.clientWidth === width && section.clientHeight === height) return;
+    dpr = nextDpr;
     width = section.clientWidth;
     height = section.clientHeight;
     canvas.width = Math.round(width * dpr);
@@ -138,10 +149,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  var CAMERA = 3.2;
   function draw(t, angle) {
     transform(t);
-    var R = mat3Mul(rotY(angle), rotX(TILT));
+    var R = mat3Mul(rotY(angle), TILT_MATRIX);
     var sx = width * 0.47, sy = height * 0.44;
     ctx.clearRect(0, 0, width, height);
     for (var q = 0; q < count; q++) {
@@ -163,25 +173,31 @@
     ctx.globalAlpha = 1;
   }
 
-  // Cursor lines to the nearest projected points, faded by distance
+  // Cursor lines to the nearest projected points, faded by distance.
+  // Keeps the closest NEIGHBORS in sorted fixed-size arrays (insertion shift).
+  var bestIndex = new Int32Array(NEIGHBORS), bestDist = new Float32Array(NEIGHBORS);
   function drawNeighbors() {
-    var best = [];
+    var found = 0;
     for (var q = 0; q < count; q++) {
       var dx = screenX[q] - pointer.x, dy = screenY[q] - pointer.y;
       var dist = dx * dx + dy * dy;
-      if (best.length < NEIGHBORS || dist < best[best.length - 1].d) {
-        best.push({ i: q, d: dist });
-        best.sort(function (a, b) { return a.d - b.d; });
-        if (best.length > NEIGHBORS) best.pop();
+      if (found === NEIGHBORS && dist >= bestDist[NEIGHBORS - 1]) continue;
+      var slot = found < NEIGHBORS ? found++ : NEIGHBORS - 1;
+      while (slot > 0 && bestDist[slot - 1] > dist) {
+        bestDist[slot] = bestDist[slot - 1];
+        bestIndex[slot] = bestIndex[slot - 1];
+        slot--;
       }
+      bestDist[slot] = dist;
+      bestIndex[slot] = q;
     }
     ctx.strokeStyle = accentColor;
     ctx.lineWidth = 0.75;
-    for (var n = 0; n < best.length; n++) {
-      ctx.globalAlpha = LINE_OPACITY * Math.max(0, 1 - Math.sqrt(best[n].d) / 320);
+    for (var n = 0; n < found; n++) {
+      ctx.globalAlpha = LINE_OPACITY * Math.max(0, 1 - Math.sqrt(bestDist[n]) / LINE_FADE_PX);
       ctx.beginPath();
       ctx.moveTo(pointer.x, pointer.y);
-      ctx.lineTo(screenX[best[n].i], screenY[best[n].i]);
+      ctx.lineTo(screenX[bestIndex[n]], screenY[bestIndex[n]]);
       ctx.stroke();
     }
   }
@@ -196,7 +212,7 @@
   function render() {
     var t = Math.min(1, clock / INTRO_MS);
     var spin = Math.max(0, clock - INTRO_MS) / 1000;
-    draw(ease(t), reduceMotion ? 0 : spin * ROTATION_SPEED);
+    draw(ease(t), spin * ROTATION_SPEED);
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
@@ -251,7 +267,9 @@
   if (finePointer) {
     section.addEventListener("pointermove", function (e) {
       var box = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - box.left, y: e.clientY - box.top };
+      pointer = pointer || { x: 0, y: 0 };
+      pointer.x = e.clientX - box.left;
+      pointer.y = e.clientY - box.top;
       redraw();
     });
     section.addEventListener("pointerleave", function () {
