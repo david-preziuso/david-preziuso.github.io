@@ -20,13 +20,13 @@
   var SMALL_SCREEN = 640;
   var CLUSTERS = 6;
   var ACCENT_SHARE = 0.08; // share of points in the accent color
-  var OPACITY_MIN = 0.15; // far points
-  var OPACITY_MAX = 0.35; // near points
+  var OPACITY_MIN = 0.25; // far points
+  var OPACITY_MAX = 0.55; // near points
   var ROTATION_SPEED = 0.045; // radians per second around the vertical axis
   var TILT = 0.38; // fixed tilt around the horizontal axis, radians
   var INTRO_MS = 2000;
   var NEIGHBORS = 5; // cursor lines
-  var LINE_OPACITY = 0.28;
+  var LINE_OPACITY = 0.4;
   var FPS = 30; // ambient frame cap
 
   var section = document.getElementById("about");
@@ -156,7 +156,7 @@
       ctx.globalAlpha = OPACITY_MIN + (OPACITY_MAX - OPACITY_MIN) * near;
       ctx.fillStyle = accent[q] ? accentColor : baseColor;
       ctx.beginPath();
-      ctx.arc(screenX[q], screenY[q], 0.8 + 1.1 * near * f, 0, Math.PI * 2);
+      ctx.arc(screenX[q], screenY[q], 1 + 1.4 * near * f, 0, Math.PI * 2);
       ctx.fill();
     }
     if (pointer) drawNeighbors();
