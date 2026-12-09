@@ -584,6 +584,39 @@ main {
   color: #8cc4ee;
 }
 
+/* Quant Research Agent: violet, matching its case study (#5b3fa3) */
+
+.project-card--violet .project-media--type {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(190, 165, 240, 0.26), transparent 45%),
+    linear-gradient(140deg, #3a2770 0%, #5b3fa3 55%, #6c50b8 100%);
+  color: #f6f3fc;
+}
+
+.project-card--violet .type-kicker {
+  color: #cdbdf2;
+}
+
+.project-card--violet .type-list span {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ece6fa;
+}
+
+.project-card--violet .badge {
+  border-color: rgba(167, 139, 230, 0.6);
+  color: #b9a3f0;
+}
+
+.project-card.project-card--violet p.project-highlight {
+  border-left-color: #8b6fd6;
+  background: rgba(139, 111, 214, 0.08);
+}
+
+.project-card--violet .card-footer .link:not(.subtle) {
+  color: #b9a3f0;
+}
+
 /* ProductPilot: green, matching its case study (#0e6b52), lightened for the dark background */
 
 .project-card--green .badge {

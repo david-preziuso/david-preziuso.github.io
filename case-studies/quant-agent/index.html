@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Case study: Quant Research Agent, a system that proposes stock-market trading ideas, tests them against 26 years of data, and is built to reject the ones that only look good by luck. Built by David Preziuso." />
+    <meta property="og:title" content="Quant Research Agent — case study by David Preziuso" />
+    <meta property="og:description" content="An autonomous research loop that tests trading ideas every night and is designed to say no: realistic costs, multiple-testing control, and pre-registered final tests." />
+    <meta property="og:image" content="https://david-preziuso.github.io/images/og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <title>Quant Research Agent — Case study</title>
+    <style>
+      :root {
+        --ink: #1c1915;
+        --muted: #6d655c;
+        --line: #e6dfd3;
+        --paper: #f4efe6;
+        --card: #fffdf8;
+        --accent: #5b3fa3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.55;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(255, 253, 248, 0.96);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 18px;
+      }
+      .bar a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 650;
+        font-size: 13px;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 4rem;
+      }
+      .kicker {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 650;
+        font-size: 0.78rem;
+        margin: 0 0 0.6rem;
+      }
+      h1 {
+        font-family: Georgia, "Iowan Old Style", serif;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
+        line-height: 1.15;
+        margin: 0 0 0.5rem;
+      }
+      .tagline {
+        font-size: 1.15rem;
+        margin: 0 0 1.5rem;
+        color: var(--ink);
+      }
+      .rule {
+        width: 64px;
+        height: 3px;
+        background: var(--accent);
+        margin: 0 0 1.5rem;
+      }
+      p {
+        margin: 0 0 1rem;
+        color: #3f3a34;
+      }
+      h2 {
+        font-family: Georgia, serif;
+        font-size: 1.25rem;
+        margin: 2rem 0 0.75rem;
+      }
+      ul {
+        margin: 0 0 1rem;
+        padding-left: 1.2rem;
+        color: #3f3a34;
+      }
+      li {
+        margin-bottom: 0.45rem;
+      }
+      .grid {
+        display: grid;
+        gap: 0.75rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+      }
+      .card strong {
+        display: block;
+        color: var(--accent);
+        font-size: 0.8rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-bottom: 0.25rem;
+      }
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0.75rem 0 1.5rem;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        background: #efeae1;
+        border-radius: 999px;
+        padding: 0.25rem 0.7rem;
+        font-size: 0.8rem;
+        color: #4d463e;
+      }
+      .cta {
+        display: inline-flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .cta a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.55rem 0.95rem;
+        border-radius: 0.65rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .cta .primary {
+        background: var(--accent);
+        color: #fff;
+      }
+      .cta .secondary {
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        background: transparent;
+      }
+        @view-transition { navigation: auto; }
+    ::view-transition-group(*) { animation-duration: 0.28s; }
+    @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+        figure { margin: 0.75rem 0 1.4rem; }
+      figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #0d1117;
+      }
+      figcaption {
+        font-size: 0.88rem;
+        color: #3f3a34;
+        margin-top: 0.45rem;
+        line-height: 1.45;
+      }
+      .wide { width: min(1000px, calc(100vw - 2.5rem)); position: relative; left: 50%; transform: translateX(-50%); }
+      .card em { font-style: normal; color: var(--muted); }
+  </style>
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Quant Research Agent — case study",
+    "description": "Autonomous research system that proposes and tests stock-market trading ideas, built to reject results that only look good by luck.",
+    "url": "https://david-preziuso.github.io/case-studies/quant-agent/",
+    "author": {
+      "@type": "Person",
+      "@id": "https://david-preziuso.github.io/#person",
+      "name": "David Preziuso",
+      "url": "https://david-preziuso.github.io/"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "name": "Quant Research Agent",
+      "programmingLanguage": ["Python", "TypeScript", "SQL"]
+    }
+  }
+  </script>
+</head>
+  <body>
+    <div class="bar">
+      <a href="../../index.html#projects">← Back to David Preziuso</a>
+    </div>
+    <main>
+      <p class="kicker">Case study</p>
+      <h1 style="view-transition-name: quant-agent-title">Quant Research Agent</h1>
+      <p class="tagline">A research assistant for the stock market that is built to say no.</p>
+      <div class="rule"></div>
+
+      <p>
+        Quant Research Agent proposes trading ideas, tests each one against 26 years of daily
+        prices for 657 U.S. stocks and ETFs, and writes up what it found. It runs on its own every
+        night. It is research software only: it never places a trade.
+      </p>
+      <p>
+        I built it to apply my Mathematical Economics and Data Science background to a problem
+        where the hard part is not finding a pattern, but proving the pattern is real.
+      </p>
+
+      <h2>The problem</h2>
+      <p>
+        Test enough ideas on old market data and some will look profitable by pure chance. Most
+        backtests that look great fail the moment they meet new data: the edge was luck, an
+        accident of the test period, or something trading costs would have wiped out. A system
+        that generates ideas automatically makes this worse, because it can test hundreds of them.
+        So the goal was a research loop whose default answer is “not proven,” and which only
+        changes its mind for evidence that survives every check.
+      </p>
+
+      <figure class="wide">
+        <img src="shots/01-overview.png" alt="Research overview: autopilot healthy, next run tonight at 5:00 PM; 95 experiments, 57 distinct trials, 0 on methodology v8, 56 tested on 10 or more stocks, 0 final holdouts used." width="2520" height="705" loading="lazy" />
+        <figcaption><strong>The overview page.</strong> 95 experiments so far, counted as 57 distinct trials so
+        that re-tests are not counted as new tries. “0 on methodology v8”: when a fix changes how
+        results are measured, every old result is marked out of date and re-tested.</figcaption>
+      </figure>
+
+      <h2>How a night works</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>1. Propose</strong>
+          An idea generator picks rules from known research families (momentum, low volatility,
+          52-week highs, reversals) and the stocks to test them on, skipping anything already tried.
+        </div>
+        <div class="card">
+          <strong>2. Test</strong>
+          Every signal is an event: buy (or short) the stock, hedge out the market with SPY, hold
+          for a fixed period, and pay realistic trading costs. Only data available on the signal
+          day is used.
+        </div>
+        <div class="card">
+          <strong>3. Judge</strong>
+          A result has to beat chance after accounting for every other idea ever tested, hold up in
+          a later period it wasn’t tuned on, and not depend on a single lucky year.
+        </div>
+        <div class="card">
+          <strong>4. Report</strong>
+          A nightly digest, a result page per idea, and a short list of ideas closest to a formal test.
+        </div>
+      </div>
+
+      <h2>Built to reject luck</h2>
+      <ul>
+        <li>
+          <strong>Every test counts.</strong> P-values are adjusted (Benjamini-Hochberg) across
+          all distinct trials ever run, so the 100th idea has to clear a higher bar than the first.
+          Re-running the same rule doesn’t count as a new try.
+        </li>
+        <li>
+          <strong>Realistic costs.</strong> Each trade pays a spread and market-impact cost
+          estimated from that stock’s own volatility and trading volume in the 20 days before the
+          trade. Thinly traded stocks are skipped.
+        </li>
+        <li>
+          <strong>No hindsight.</strong> Stocks are only tradable on days they were actually in the
+          S&amp;P 500, so companies that later failed or left the index are tested too.
+        </li>
+        <li>
+          <strong>Pre-registration.</strong> Before an idea gets its one shot at data it has never
+          seen, the test and the pass/fail rule are written down. Each final holdout can be used once.
+        </li>
+        <li>
+          <strong>Forward tracking.</strong> A rule that passes is frozen and scored on new signals
+          as they happen, with a verdict date fixed in advance so the test can’t be stopped early.
+        </li>
+      </ul>
+
+      <h2>Showing the evidence</h2>
+      <p>
+        Each result page shows how the average trade performs day by day after the signal, how it
+        did in each year, and how it did in rising, falling, calm, and volatile markets. The goal is
+        that anyone can see at a glance whether an effect is steady or rests on one good stretch.
+      </p>
+      <figure class="wide">
+        <img src="shots/02-evidence-charts.png" alt="Result charts: the average return after a signal rises from about minus 0.2 percent on day 1 to plus 0.40 percent on day 40, with a wide shaded band; returns by year; returns by market condition." width="2440" height="1320" loading="lazy" />
+        <figcaption><strong>12-month momentum in tech stocks, held 40 days.</strong> The average trade
+        ends +0.40% ahead of the market, but the shaded band still includes zero, and without its
+        best year (2020) the edge falls to +0.08%. The verdict: not proven.</figcaption>
+      </figure>
+
+      <h2>What I learned</h2>
+      <ul>
+        <li>
+          <strong>The system’s best output is “no.”</strong> No idea has passed a final test yet.
+          Two did well enough to earn a pre-registered test; neither held up. That is the system
+          working as intended.
+        </li>
+        <li>
+          <strong>Odd numbers are bugs until proven otherwise.</strong> One result was charged 2.3%
+          each way in trading costs. The cause: a stock that left the S&amp;P 500 in 2011 whose ticker now
+          belongs to an unrelated, barely traded security. Fixing it, and re-testing everything
+          measured before the fix, mattered more than any new idea.
+        </li>
+        <li>
+          <strong>Versioned methodology.</strong> Every result records the methodology version
+          it was measured under, so a fix never silently mixes old and new numbers.
+        </li>
+      </ul>
+
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="pill">Python</span>
+        <span class="pill">FastAPI</span>
+        <span class="pill">pandas / NumPy</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">SQLAlchemy / Alembic</span>
+        <span class="pill">APScheduler</span>
+        <span class="pill">Next.js</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">Docker</span>
+        <span class="pill">Claude Code</span>
+      </div>
+
+      <h2>Demo</h2>
+      <p>
+        The code is private for now. I’m happy to walk through the system, a night’s research run,
+        or the statistics behind it.
+      </p>
+
+      <div class="cta">
+        <a class="primary" href="mailto:20davidpreziuso@gmail.com?subject=Quant%20Research%20Agent%20walkthrough"
+          >Request a walkthrough</a
+        >
+        <a class="secondary" href="../../index.html#projects">Back to projects</a>
+      </div>
+    </main>
+  </body>
+</html>
