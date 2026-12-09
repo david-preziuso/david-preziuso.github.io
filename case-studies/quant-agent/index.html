@@ -1,174 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Case study: Quant Research Agent, a system that proposes stock-market trading ideas, tests them against 26 years of data, and is built to reject the ones that only look good by luck. Built by David Preziuso." />
-    <meta property="og:title" content="Quant Research Agent — case study by David Preziuso" />
-    <meta property="og:description" content="An autonomous research loop that tests trading ideas every night and is designed to say no: realistic costs, multiple-testing control, and pre-registered final tests." />
-    <meta property="og:image" content="https://david-preziuso.github.io/images/og-card.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
-    <title>Quant Research Agent — Case study</title>
-    <style>
-      :root {
-        --ink: #1c1915;
-        --muted: #6d655c;
-        --line: #e6dfd3;
-        --paper: #f4efe6;
-        --card: #fffdf8;
-        --accent: #5b3fa3;
+<head>
+  <meta charset="utf-8"/>
+  <title>Quant Research Agent — Test trading ideas the way a skeptic would</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Case study: Quant Research Agent, a system that proposes stock-market trading ideas every night, tests them against 26 years of data, and is built to reject the ones that only look good by luck. Built by David Preziuso."/>
+  <meta property="og:title" content="Quant Research Agent — case study by David Preziuso"/>
+  <meta property="og:description" content="An autonomous research loop built to say no: realistic trading costs, multiple-testing control, and pre-registered final tests."/>
+  <meta property="og:image" content="https://david-preziuso.github.io/case-studies/quant-agent/shots/04-evidence-charts.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml"/>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #1c1915;
+      font-size: 16px;
+      line-height: 1.55;
+      background: #f7f4ef;
+    }
+    .site-back {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(255, 253, 248, 0.96);
+      border-bottom: 1px solid #e6dfd3;
+      padding: 10px 18px;
+    }
+    .site-back a {
+      color: #5b3fa3;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .doc {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      background: #fff;
+      border-left: 1px solid #ebe4d8;
+      border-right: 1px solid #ebe4d8;
+      min-height: 100vh;
+    }
+    h1, h2, h3 {
+      font-family: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-weight: 600;
+      color: #1d1630;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.35rem); margin: 0 0 0.4rem; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.35rem, 2.5vw, 1.6rem); margin: 0 0 0.55rem; }
+    h3 { font-size: 1.1rem; margin: 1.35rem 0 0.45rem; }
+    p { margin: 0 0 0.85rem; max-width: 68ch; color: #2c2823; }
+    .kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5b3fa3;
+      font-weight: 650;
+      margin: 0 0 0.55rem;
+    }
+    .lede { font-size: 1.12rem; line-height: 1.4; color: #1d1630; max-width: 40ch; }
+    .rule { height: 3px; width: 64px; background: #5b3fa3; margin: 0.75rem 0 1.1rem; }
+    section { margin: 0 0 2.25rem; padding: 0; }
+    section.break {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e6dfd3;
+    }
+    .path {
+      margin: 1rem 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .path article, .decisions article {
+      background: #f6f3ee;
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+    .path strong, .decisions strong {
+      display: block;
+      color: #5b3fa3;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .path p, .decisions p { margin: 0; font-size: 0.92rem; max-width: none; color: #1c1915; }
+    .decisions strong { text-transform: none; letter-spacing: 0; font-size: 0.98rem; }
+    figure { margin: 0.75rem 0 1.15rem; }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e4dfd6;
+      border-radius: 8px;
+      background: #faf8f4;
+    }
+    figure.panel img,
+    figure.ticket img,
+    figure.evidence img,
+    figure.insights img {
+      width: 100%;
+      max-width: 100%;
+      max-height: none;
+    }
+    figure.ticket img { border-radius: 10px; }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 1.15rem;
+      align-items: start;
+      margin: 0.75rem 0 1rem;
+    }
+    .split.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .split figure { margin: 0; }
+    .split p { max-width: none; }
+    figcaption {
+      font-size: 0.88rem;
+      color: #3f3a34;
+      margin-top: 0.45rem;
+      line-height: 1.45;
+      max-width: 68ch;
+    }
+    figcaption strong { color: #1d1630; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.85rem 0 1rem;
+    }
+    .stats div {
+      background: #2a1d4d;
+      color: #f7f4ef;
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+    .stats b {
+      display: block;
+      font-family: Palatino, Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .stats span { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: #e3dcf3; }
+    .stats-line { display: none; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.5rem 0 1rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.45rem 0.55rem;
+      border-bottom: 1px solid #e6e1d8;
+      vertical-align: top;
+    }
+    th {
+      color: #5b3fa3;
+      font-weight: 650;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    th:first-child, td:first-child { width: 28%; }
+    .formula {
+      font-family: Palatino, Georgia, serif;
+      background: #f7f5f1;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      margin: 0.75rem 0 1rem;
+      font-size: 1rem;
+      overflow-wrap: anywhere;
+    }
+    ul { margin: 0.25rem 0 0.9rem; padding-left: 1.2em; max-width: 68ch; }
+    li { margin: 0 0 0.35rem; color: #2c2823; }
+    .decisions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .arch { margin: 0.75rem 0 1rem; }
+    .arch img { width: 100%; max-width: 100%; height: auto; border: 0; }
+    .close { margin-top: 0.5rem; }
+    @media (max-width: 720px) {
+      .doc { padding: 1.35rem 1rem 2.75rem; border: 0; }
+      .path, .decisions, .stats, .split, .split.wide {
+        grid-template-columns: minmax(0, 1fr);
       }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
-        color: var(--ink);
-        background: var(--paper);
-        line-height: 1.55;
-      }
-      .bar {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-        background: rgba(255, 253, 248, 0.96);
-        border-bottom: 1px solid var(--line);
-        padding: 10px 18px;
-      }
-      .bar a {
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 650;
-        font-size: 13px;
-      }
-      main {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 2.5rem 1.25rem 4rem;
-      }
-      .kicker {
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-        font-weight: 650;
-        font-size: 0.78rem;
-        margin: 0 0 0.6rem;
-      }
-      h1 {
-        font-family: Georgia, "Iowan Old Style", serif;
-        font-size: clamp(1.8rem, 3vw, 2.4rem);
-        line-height: 1.15;
-        margin: 0 0 0.5rem;
-      }
-      .tagline {
-        font-size: 1.15rem;
-        margin: 0 0 1.5rem;
-        color: var(--ink);
-      }
-      .rule {
-        width: 64px;
-        height: 3px;
-        background: var(--accent);
-        margin: 0 0 1.5rem;
-      }
-      p {
-        margin: 0 0 1rem;
-        color: #3f3a34;
-      }
-      h2 {
-        font-family: Georgia, serif;
-        font-size: 1.25rem;
-        margin: 2rem 0 0.75rem;
-      }
-      ul {
-        margin: 0 0 1rem;
-        padding-left: 1.2rem;
-        color: #3f3a34;
-      }
-      li {
-        margin-bottom: 0.45rem;
-      }
-      .grid {
-        display: grid;
-        gap: 0.75rem;
-        margin: 1rem 0 1.5rem;
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 0.9rem 1rem;
-      }
-      .card strong {
-        display: block;
-        color: var(--accent);
-        font-size: 0.8rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        margin-bottom: 0.25rem;
-      }
-      .stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        margin: 0.75rem 0 1.5rem;
-      }
-      .pill {
-        border: 1px solid var(--line);
-        background: #efeae1;
-        border-radius: 999px;
-        padding: 0.25rem 0.7rem;
-        font-size: 0.8rem;
-        color: #4d463e;
-      }
-      .cta {
-        display: inline-flex;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        margin-top: 1.5rem;
-      }
-      .cta a {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.55rem 0.95rem;
-        border-radius: 0.65rem;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9rem;
-      }
-      .cta .primary {
-        background: var(--accent);
-        color: #fff;
-      }
-      .cta .secondary {
-        border: 1px solid var(--accent);
-        color: var(--accent);
-        background: transparent;
-      }
-        @view-transition { navigation: auto; }
+      th:first-child, td:first-child { width: auto; }
+    }
+    code {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: #f7f5f1;
+      padding: 0.08rem 0.3rem;
+      border-radius: 5px;
+    }
+    pre {
+      background: #f7f5f1;
+      border: 1px solid #e6e1d8;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      overflow-x: auto;
+      margin: 0.5rem 0 0.9rem;
+    }
+    pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.55; }
+    .tldr {
+      margin: 0 0 1.6rem;
+      padding: 1.1rem 1.25rem 1.2rem;
+      background: #fffdf8;
+      border: 1px solid #e3dccf;
+      border-left: 4px solid #5b3fa3;
+      border-radius: 12px;
+    }
+    .tldr .kicker { margin: 0 0 0.6rem; }
+    .tldr dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.55rem 1rem; margin: 0; }
+    .tldr dt { font-weight: 650; font-size: 0.9rem; color: #1d1630; }
+    .tldr dd { margin: 0; font-size: 0.95rem; }
+    .tldr ul { margin: 0; padding-left: 1.1rem; }
+    .tldr li { margin-bottom: 0.3rem; }
+    .tldr .note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #5b554d; max-width: none; }
+    @media (max-width: 640px) { .tldr dl { grid-template-columns: 1fr; gap: 0.2rem; } .tldr dd { margin-bottom: 0.6rem; } }
+      @view-transition { navigation: auto; }
     ::view-transition-group(*) { animation-duration: 0.28s; }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-        figure { margin: 0.75rem 0 1.4rem; }
-      figure img {
-        width: 100%;
-        height: auto;
-        display: block;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #0d1117;
-      }
-      figcaption {
-        font-size: 0.88rem;
-        color: #3f3a34;
-        margin-top: 0.45rem;
-        line-height: 1.45;
-      }
-      .wide { width: min(1000px, calc(100vw - 2.5rem)); position: relative; left: 50%; transform: translateX(-50%); }
-      .card em { font-style: normal; color: var(--muted); }
+      figure.dark img { background: #0b0f14; border-color: #d9d2e6; }
+    .code-link { color: #5b3fa3; font-weight: 650; text-decoration: none; }
+    .code-link:hover { text-decoration: underline; }
   </style>
-    <script type="application/ld+json">
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -184,156 +249,159 @@
     "about": {
       "@type": "SoftwareSourceCode",
       "name": "Quant Research Agent",
+      "codeRepository": "https://github.com/david-preziuso/quant-agent",
       "programmingLanguage": ["Python", "TypeScript", "SQL"]
     }
   }
   </script>
 </head>
-  <body>
-    <div class="bar">
-      <a href="../../index.html#projects">← Back to David Preziuso</a>
+<body>
+<div class="site-back"><a href="../../index.html#projects">← Back to David Preziuso</a></div>
+<div class="doc">
+<section>
+  <p class="kicker">Portfolio case study</p>
+  <h1 style="view-transition-name: quant-agent-title">Quant Research Agent</h1>
+  <p class="lede">Test stock-market ideas every night, and believe only the ones that survive.</p>
+  <div class="rule"></div>
+  <aside class="tldr" aria-label="Summary">
+    <p class="kicker">At a glance</p>
+    <dl>
+      <dt>The problem</dt>
+      <dd>Test enough trading ideas on old data and some will look profitable by pure chance. An automated system that tests hundreds of them makes this worse.</dd>
+      <dt>What I built</dt>
+      <dd>A research loop, end to end: market scanning, idea generation, event-study backtests with realistic costs, an evidence critic, nightly digests, pre-registered final tests, and forward tracking of frozen rules.</dd>
+      <dt>Stack</dt>
+      <dd>Python · FastAPI · pandas / NumPy · PostgreSQL · SQLAlchemy / Alembic · APScheduler · Next.js · TypeScript · Docker</dd>
+      <dt>Code</dt>
+      <dd><a class="code-link" href="https://github.com/david-preziuso/quant-agent" target="_blank" rel="noopener noreferrer">github.com/david-preziuso/quant-agent</a></dd>
+      <dt>Key decisions</dt>
+      <dd>
+        <ul>
+          <li><strong>“Not proven” is the default.</strong> A result has to clear every evidence gate; no single good number promotes it.</li>
+          <li><strong>Every test counts.</strong> P-values are adjusted across every distinct trial ever run, so the hundredth idea faces a higher bar than the first.</li>
+          <li><strong>Costs you would actually pay.</strong> Each trade is charged a spread and market-impact cost from that stock’s own recent volatility and volume.</li>
+          <li><strong>One shot at unseen data.</strong> Final tests are written down before they run, and each final holdout can be used once.</li>
+        </ul>
+      </dd>
+    </dl>
+    <p class="note">The walkthrough below is the running app on December 9, 2026, with 26 years of daily prices for 657 U.S. stocks and ETFs. It is research software only: it never places a trade.</p>
+  </aside>
+  <p>Quant Research Agent is a system I built to do what a careful quantitative researcher does: notice something unusual in the market, turn it into a testable rule, test it honestly, and write down what the evidence says. It runs on its own every night.</p>
+  <p><strong>The problem.</strong> Most backtests that look great fail when they meet new data. The edge was luck, an accident of the test period, a company that only looks like a winner because the losers dropped out of the data, or a profit that trading costs would have wiped out. The more ideas you test, the more of these you find.</p>
+  <p><strong>The solution.</strong> Every idea is tested as a set of independent events, hedged against the market, after realistic costs, using only data available on the day of the signal. A critic then checks the result against eight evidence gates, including a multiple-testing adjustment over every trial the system has run. Ideas that survive get a pre-registered final test on data they have never seen.</p>
+  <div class="path">
+    <article><p><strong>1. Propose</strong> Scan the market, generate ideas, and run them nightly.</p></article>
+    <article><p><strong>2. Test</strong> Backtest each idea as events, hedged and after costs.</p></article>
+    <article><p><strong>3. Judge</strong> Check eight evidence gates and keep a ledger of every trial.</p></article>
+    <article><p><strong>4. Decide</strong> Report the night, and give survivors one pre-registered test.</p></article>
+  </div>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 1 — Propose</p>
+  <h2>A research run every night</h2>
+  <p>The overview page is where the evidence stands across every run. The autopilot starts a run at 5:00 PM each evening; a run can also be started by hand.</p>
+  <figure class="dark">
+    <img src="shots/01-overview.png" alt="Research overview: autopilot healthy, next run December 9 at 5:00 PM; 95 experiments, 57 distinct trials, 0 on methodology v8, 56 tested on 10 or more stocks, 0 final holdouts used." width="2440" height="680" loading="lazy"/>
+    <figcaption><strong>The overview.</strong> 95 experiments, counted as 57 distinct trials so that re-tests do not count as new tries. “0 on methodology v8”: a fix to how results are measured had just shipped, so every earlier result is marked out of date and is being re-tested, three a night.</figcaption>
+  </figure>
+  <p>Each run is a pipeline of agents: market monitoring finds unusual moves, hypothesis generation turns them and known research families (momentum, low volatility, 52-week highs, reversals) into testable rules, research memory skips anything already tried, and planning fixes the test before any backtest runs.</p>
+  <figure class="dark">
+    <img src="shots/02-run.png" alt="Research run page: 507 assets, 50 anomalies, 44 opportunities, 8 hypotheses, 8 results; outcomes 0 promising, 3 needs research, 0 insufficient, 5 rejected." width="2440" height="1090" loading="lazy"/>
+    <figcaption><strong>One run, start to finish in 19 minutes.</strong> 507 assets scanned, 50 anomalies, 44 opportunities, 8 hypotheses, 8 results. Outcome: none promising, 3 need more research, 5 rejected. That ratio is normal.</figcaption>
+  </figure>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 2 — Test</p>
+  <h2>An honest backtest</h2>
+  <p>Every signal is an event: buy (or short) the stock at the next open, short (or buy) enough SPY to cancel its market exposure, hold for a fixed number of days, and pay costs on both sides. Overlapping events on the same stock are counted once for the statistics, and stocks are only tradable on days they were actually in the S&amp;P 500.</p>
+  <figure class="dark">
+    <img src="shots/03-result-verdict.png" alt="Result page for low volatility in Information Technology: hypothesis confidence 85 out of 100, validation score 23 out of 100, classified needs more research." width="2100" height="850" loading="lazy"/>
+    <figcaption><strong>Confidence versus validation.</strong> Low-volatility tech stocks, held 20 days. The idea started at 85/100 confidence; the backtest scored it 23/100. The critic’s reasons are on the page: the 95% interval for the average trade (−0.01% to +0.17%) crosses zero, and the strategy trades too often for its edge.</figcaption>
+  </figure>
+  <p>Each result page then shows the evidence a skeptic would ask for: how the average trade develops day by day, whether one year carried it, and how it behaves in different markets.</p>
+  <figure class="dark">
+    <img src="shots/04-evidence-charts.png" alt="Average return after a signal rises from about minus 0.2 percent on day 1 to plus 0.40 percent on day 40 with a wide band; returns by year with 2020 marked best; returns by market condition." width="2440" height="1320" loading="lazy"/>
+    <figcaption><strong>12-month momentum in tech stocks, held 40 days.</strong> The average trade ends +0.40% ahead of the market, but the shaded band still includes zero, and without its best year (2020) the edge falls to +0.08%. Verdict: not proven. This one is a methodology-v8 backtest that was not saved to the database.</figcaption>
+  </figure>
+  <figure class="dark">
+    <img src="shots/05-empirical-path.png" alt="Empirical path: return 150.90 percent, excess minus 6.29 percent, Sharpe 0.55, max drawdown minus 38.32 percent, with equity and drawdown curves." width="2100" height="830" loading="lazy"/>
+    <figcaption><strong>The same rule as a portfolio.</strong> Up 150.9% from 2011 to 2023, which sounds good until it is compared with the market: −6.29% excess return and a 38% drawdown. A raw return alone would have called this a winner.</figcaption>
+  </figure>
+</section>
+
+<section class="break">
+  <p class="kicker">Stage 3 — Judge</p>
+  <h2>Eight evidence gates</h2>
+  <div class="split wide">
+    <div>
+      <p>The critic grades every result against the same gates: sample quality, statistical evidence, validation in a later period, the final holdout, portfolio viability, implementation costs, robustness, and multiple testing.</p>
+      <p>Each gate passes, fails, is partial, or is not yet tested, with the reason written next to it. A result is promising only when the gates agree.</p>
+      <p>The multiple-testing gate adjusts the p-value (Benjamini-Hochberg) over the latest measurement of every distinct trial, and a deflated Sharpe ratio accounts for how many strategies were tried.</p>
     </div>
-    <main>
-      <p class="kicker">Case study</p>
-      <h1 style="view-transition-name: quant-agent-title">Quant Research Agent</h1>
-      <p class="tagline">A research assistant for the stock market that is built to say no.</p>
-      <div class="rule"></div>
+    <figure class="dark">
+      <img src="shots/06-evidence-gates.png" alt="Evidence gates for regime attribution for BIIB momentum: sample quality pass, statistical evidence fail, validation partial, final holdout not tested, portfolio viability fail, implementation costs partial, robustness not tested, multiple testing partial." width="1610" height="1230" loading="lazy"/>
+      <figcaption><strong>A rejection, explained.</strong> 106,202 events, 40,242 of them independent. Plenty of data, and it says the rule loses: −1.62% a trade.</figcaption>
+    </figure>
+  </div>
+  <figure class="dark">
+    <img src="shots/07-experiments.png" alt="Experiments ledger: 95 experiments, 83 distinct ideas, 0 promising, each row with verdict, excess per event, p-value, adjusted p-value, out-of-sample result, evidence check dots, holdout status, and methodology version." width="2440" height="1880" loading="lazy"/>
+    <figcaption><strong>The ledger of every trial.</strong> Each backtest keeps its verdict, raw and adjusted p-value, out-of-sample result, evidence checks, and the methodology version it was measured under. Re-tests are grouped under the idea they re-test.</figcaption>
+  </figure>
+</section>
 
-      <p>
-        Quant Research Agent proposes trading ideas, tests each one against 26 years of daily
-        prices for 657 U.S. stocks and ETFs, and writes up what it found. It runs on its own every
-        night. It is research software only: it never places a trade.
-      </p>
-      <p>
-        I built it to apply my Mathematical Economics and Data Science background to a problem
-        where the hard part is not finding a pattern, but proving the pattern is real.
-      </p>
+<section class="break">
+  <p class="kicker">Stage 4 — Decide</p>
+  <h2>Digests and pre-registered tests</h2>
+  <p>Each night ends with a digest of what was tested. An idea that keeps clearing the bar gets a pre-registration: a document, written before the test, fixing the data, the rule, and what counts as a pass. Each final holdout can be used once. A rule that passes is frozen and tracked on new signals, with a verdict date fixed in advance.</p>
+  <figure class="dark">
+    <img src="shots/08-digest-preregistrations.png" alt="Latest autopilot digest table of eleven ideas with status, mean excess per event, p-value and side; two pre-registrations: volume-breakout short stopped before Stage B, sector-laggard reversal does not replicate." width="2440" height="1200" loading="lazy"/>
+    <figcaption><strong>Two pre-registrations so far, two honest “no”s.</strong> The volume-breakout short stopped before its final stage, and the sector-laggard reversal did not replicate in other sectors. No final holdout has been spent.</figcaption>
+  </figure>
+</section>
 
-      <h2>The problem</h2>
-      <p>
-        Test enough ideas on old market data and some will look profitable by pure chance. Most
-        backtests that look great fail the moment they meet new data: the edge was luck, an
-        accident of the test period, or something trading costs would have wiped out. A system
-        that generates ideas automatically makes this worse, because it can test hundreds of them.
-        So the goal was a research loop whose default answer is “not proven,” and which only
-        changes its mind for evidence that survives every check.
-      </p>
+<section class="break">
+  <p class="kicker">Architecture</p>
+  <h2>What is actually running</h2>
+  <p>A FastAPI backend runs the agent pipeline and the scheduler; PostgreSQL stores prices, every hypothesis, backtest, and report; a Next.js app is the research workspace. Everything runs locally with Docker for the database.</p>
+  <table>
+    <thead><tr><th>Piece</th><th>In this repository</th></tr></thead>
+    <tbody>
+      <tr><td>Agents</td><td>Market monitoring, hypothesis generation, research memory, validation, planning, backtesting, evaluation critic, reporting, and follow-up selection, coordinated by an orchestrator.</td></tr>
+      <tr><td>Backtesting</td><td>pandas / NumPy event studies with SPY beta hedging, non-overlapping event selection, per-stock transaction costs and short borrow fees, and point-in-time index membership.</td></tr>
+      <tr><td>Statistics</td><td>Benjamini-Hochberg over distinct trials, deflated Sharpe ratio, discovery / validation split, leave-one-year-out, and regime breakdowns.</td></tr>
+      <tr><td>Scheduling</td><td>APScheduler autopilot: one research run each trading evening, re-tests of out-of-date results, and forward tracking of frozen rules.</td></tr>
+      <tr><td>Data</td><td>Daily bars for 657 U.S. stocks and ETFs from December 2000, in PostgreSQL with Alembic migrations.</td></tr>
+      <tr><td>Workspace</td><td>Next.js 15 and React 19, with hand-built SVG charts.</td></tr>
+    </tbody>
+  </table>
+</section>
 
-      <figure class="wide">
-        <img src="shots/01-overview.png" alt="Research overview: autopilot healthy, next run tonight at 5:00 PM; 95 experiments, 57 distinct trials, 0 on methodology v8, 56 tested on 10 or more stocks, 0 final holdouts used." width="2520" height="705" loading="lazy" />
-        <figcaption><strong>The overview page.</strong> 95 experiments so far, counted as 57 distinct trials so
-        that re-tests are not counted as new tries. “0 on methodology v8”: when a fix changes how
-        results are measured, every old result is marked out of date and re-tested.</figcaption>
-      </figure>
+<section class="break">
+  <h2>Key engineering decisions</h2>
+  <div class="decisions">
+    <article><p><strong>Versioned methodology.</strong> Every result records the methodology version it was measured under. A fix that changes results bumps the version, and old results are re-tested instead of silently mixed in.</p></article>
+    <article><p><strong>No hindsight.</strong> Features, costs, and index membership use only data available on the signal day. Stocks that later failed or left the index are tested too.</p></article>
+    <article><p><strong>Trials, not runs.</strong> The same rule on the same stocks is one question. Re-running it replaces its earlier measurement rather than counting as a new test.</p></article>
+    <article><p><strong>Realistic costs.</strong> Half-spread and market impact are estimated per stock from its trailing 20-day volatility and dollar volume, with a floor. Thinly traded stocks are skipped.</p></article>
+    <article><p><strong>One shot at unseen data.</strong> Final holdouts and forward tests are fixed in writing before they run, so a test cannot be tuned or stopped early.</p></article>
+    <article><p><strong>Odd numbers are bugs.</strong> One result was charged 2.3% each way in costs. The cause was a stock that left the S&amp;P 500 in 2011 whose ticker now belongs to an unrelated, barely traded security. Fixing it became methodology v8.</p></article>
+  </div>
+  <h3>What this demo does not claim</h3>
+  <ul>
+    <li><strong>No idea has passed a final test.</strong> The system has not found a tradable edge, and it is not investment advice.</li>
+    <li><strong>Ideas come from a rule-based generator</strong> in this walkthrough. An LLM path exists for writing hypotheses but no API key was configured, so no model call produced these results.</li>
+    <li><strong>The day-by-day chart band is approximate.</strong> Events on the same dates move together, so the true uncertainty is somewhat wider than shown.</li>
+    <li><strong>Prices are daily bars from a free data source,</strong> not institutional data, and costs are modelled for a $1M order rather than measured from real fills.</li>
+  </ul>
+  <div class="close">
+    <h2>What Quant Research Agent demonstrates</h2>
+    <p>Quant Research Agent shows how an automated research loop can generate and test ideas at scale without fooling itself: costs you would actually pay, statistics that remember every trial, evidence laid out so anyone can check it, and final tests written down before they run.</p>
+    <p class="lede">The most useful answer it gives is usually “not proven,” and it can show you exactly why.</p>
+  </div>
+</section>
+</div>
 
-      <h2>How a night works</h2>
-      <div class="grid">
-        <div class="card">
-          <strong>1. Propose</strong>
-          An idea generator picks rules from known research families (momentum, low volatility,
-          52-week highs, reversals) and the stocks to test them on, skipping anything already tried.
-        </div>
-        <div class="card">
-          <strong>2. Test</strong>
-          Every signal is an event: buy (or short) the stock, hedge out the market with SPY, hold
-          for a fixed period, and pay realistic trading costs. Only data available on the signal
-          day is used.
-        </div>
-        <div class="card">
-          <strong>3. Judge</strong>
-          A result has to beat chance after accounting for every other idea ever tested, hold up in
-          a later period it wasn’t tuned on, and not depend on a single lucky year.
-        </div>
-        <div class="card">
-          <strong>4. Report</strong>
-          A nightly digest, a result page per idea, and a short list of ideas closest to a formal test.
-        </div>
-      </div>
-
-      <h2>Built to reject luck</h2>
-      <ul>
-        <li>
-          <strong>Every test counts.</strong> P-values are adjusted (Benjamini-Hochberg) across
-          all distinct trials ever run, so the 100th idea has to clear a higher bar than the first.
-          Re-running the same rule doesn’t count as a new try.
-        </li>
-        <li>
-          <strong>Realistic costs.</strong> Each trade pays a spread and market-impact cost
-          estimated from that stock’s own volatility and trading volume in the 20 days before the
-          trade. Thinly traded stocks are skipped.
-        </li>
-        <li>
-          <strong>No hindsight.</strong> Stocks are only tradable on days they were actually in the
-          S&amp;P 500, so companies that later failed or left the index are tested too.
-        </li>
-        <li>
-          <strong>Pre-registration.</strong> Before an idea gets its one shot at data it has never
-          seen, the test and the pass/fail rule are written down. Each final holdout can be used once.
-        </li>
-        <li>
-          <strong>Forward tracking.</strong> A rule that passes is frozen and scored on new signals
-          as they happen, with a verdict date fixed in advance so the test can’t be stopped early.
-        </li>
-      </ul>
-
-      <h2>Showing the evidence</h2>
-      <p>
-        Each result page shows how the average trade performs day by day after the signal, how it
-        did in each year, and how it did in rising, falling, calm, and volatile markets. The goal is
-        that anyone can see at a glance whether an effect is steady or rests on one good stretch.
-      </p>
-      <figure class="wide">
-        <img src="shots/02-evidence-charts.png" alt="Result charts: the average return after a signal rises from about minus 0.2 percent on day 1 to plus 0.40 percent on day 40, with a wide shaded band; returns by year; returns by market condition." width="2440" height="1320" loading="lazy" />
-        <figcaption><strong>12-month momentum in tech stocks, held 40 days.</strong> The average trade
-        ends +0.40% ahead of the market, but the shaded band still includes zero, and without its
-        best year (2020) the edge falls to +0.08%. The verdict: not proven.</figcaption>
-      </figure>
-
-      <h2>What I learned</h2>
-      <ul>
-        <li>
-          <strong>The system’s best output is “no.”</strong> No idea has passed a final test yet.
-          Two did well enough to earn a pre-registered test; neither held up. That is the system
-          working as intended.
-        </li>
-        <li>
-          <strong>Odd numbers are bugs until proven otherwise.</strong> One result was charged 2.3%
-          each way in trading costs. The cause: a stock that left the S&amp;P 500 in 2011 whose ticker now
-          belongs to an unrelated, barely traded security. Fixing it, and re-testing everything
-          measured before the fix, mattered more than any new idea.
-        </li>
-        <li>
-          <strong>Versioned methodology.</strong> Every result records the methodology version
-          it was measured under, so a fix never silently mixes old and new numbers.
-        </li>
-      </ul>
-
-      <h2>Stack</h2>
-      <div class="stack">
-        <span class="pill">Python</span>
-        <span class="pill">FastAPI</span>
-        <span class="pill">pandas / NumPy</span>
-        <span class="pill">PostgreSQL</span>
-        <span class="pill">SQLAlchemy / Alembic</span>
-        <span class="pill">APScheduler</span>
-        <span class="pill">Next.js</span>
-        <span class="pill">TypeScript</span>
-        <span class="pill">Docker</span>
-        <span class="pill">Claude Code</span>
-      </div>
-
-      <h2>Demo</h2>
-      <p>
-        The code is private for now. I’m happy to walk through the system, a night’s research run,
-        or the statistics behind it.
-      </p>
-
-      <div class="cta">
-        <a class="primary" href="mailto:20davidpreziuso@gmail.com?subject=Quant%20Research%20Agent%20walkthrough"
-          >Request a walkthrough</a
-        >
-        <a class="secondary" href="../../index.html#projects">Back to projects</a>
-      </div>
-    </main>
-  </body>
+</body>
 </html>
