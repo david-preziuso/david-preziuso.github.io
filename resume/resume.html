@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- Source for david-preziuso-resume.pdf. Render with: node resume/build.js -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>David Preziuso – Resume</title>
+    <style>
+      @page {
+        size: letter;
+        margin: 0.4in 0.6in 0.36in;
+      }
+      body {
+        /* @page margins summed per axis, in inches; resume/build.js reads them */
+        --page-margin-x: 1.2;
+        --page-margin-y: 0.76;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Liberation Serif", "Times New Roman", Times, serif;
+        font-size: 10pt;
+        line-height: 1.14;
+        color: #000;
+      }
+      a {
+        color: #1a4fba;
+        text-decoration: none;
+      }
+      h1 {
+        margin: 0;
+        font-size: 19pt;
+        text-align: center;
+        letter-spacing: 0.02em;
+      }
+      .contact {
+        margin: 2pt 0 0;
+        text-align: center;
+      }
+      h2 {
+        margin: 5pt 0 2pt;
+        padding-bottom: 1pt;
+        font-size: 12pt;
+        border-bottom: 0.75pt solid #000;
+      }
+      p {
+        margin: 0;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+        margin-top: 2.5pt;
+      }
+      .row:first-of-type {
+        margin-top: 0;
+      }
+      .row > :last-child {
+        white-space: nowrap;
+      }
+      .stack {
+        font-style: italic;
+      }
+      ul {
+        margin: 1pt 0 0;
+        padding-left: 14pt;
+      }
+      li + li {
+        margin-top: 1pt;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: 98pt 1fr;
+        row-gap: 1pt;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>DAVID PREZIUSO</h1>
+    <p class="contact">
+      Washington, DC | +1 (302) 932-4970 | 20davidpreziuso@gmail.com |
+      <a href="https://david-preziuso.github.io/">david-preziuso.github.io</a> |
+      <a href="https://github.com/david-preziuso">GitHub</a> |
+      <a href="https://www.linkedin.com/in/david-preziuso-4299b0221/">LinkedIn</a>
+    </p>
+
+    <h2>Profile</h2>
+    <p>
+      Full-stack developer at IBM Federal Consulting, modernizing large-scale federal systems with
+      Angular, Java/Spring Boot, REST APIs, and PostgreSQL. Builds AI-assisted products on the side.
+      Seeking AI-focused roles at fast-growing startups where I can own product and delivery end to end.
+    </p>
+
+    <h2>Professional Experience</h2>
+    <div class="row">
+      <span><b>Full-Stack Developer</b> | IBM Federal Consulting | United States</span>
+      <span>Jul 2024 – Present</span>
+    </div>
+    <ul>
+      <li>
+        <b>SAM.gov:</b> Own Prisma Cloud and SonarQube vulnerability monitoring and remediation
+        across 30+ microfrontends and backend services; maintain Angular and Spring Boot services,
+        resolve defects, manage PostgreSQL schemas, and ship microfrontend deployments.
+      </li>
+      <li>
+        <b>ETSNext:</b> Designed and deployed API-led integrations in the MuleSoft Anypoint
+        integration layer; triaged and fixed defects under tight timelines with BA, architecture, and
+        SAP partners.
+      </li>
+      <li>
+        <b>FPDS:</b> Business analyst; gathered business requirements and wrote acceptance criteria
+        for the development team, plus documentation and stakeholder reporting.
+      </li>
+      <li><b>Army account:</b> Part-time Business Operations Manager supporting the business side of delivery.</li>
+    </ul>
+    <div class="row">
+      <span><b>Developer Intern</b> | IBM | Washington, DC</span>
+      <span>May 2023 – Aug 2023</span>
+    </div>
+    <ul>
+      <li>Delivered in an agile Federal HCT Middleware &amp; OpenShift offering team.</li>
+      <li>Supported data management on the FEMA Risk Map project using ArcGIS.</li>
+    </ul>
+
+    <h2>Projects</h2>
+    <div class="row">
+      <span><b>ProductPilot</b> – AI-assisted product management workspace</span>
+      <a href="https://github.com/david-preziuso/ProductPilot">github.com/david-preziuso/ProductPilot</a>
+    </div>
+    <p class="stack">
+      Angular, Java 21 / Spring Boot, PostgreSQL + pgvector, OpenAI API, GitHub API, MCP (Spring AI)
+    </p>
+    <ul>
+      <li>
+        Built a full-stack workspace that turns scattered customer feedback into prioritized,
+        ticket-ready work: groups similar requests with embeddings, scores them transparently, drafts
+        PRDs, and files GitHub issues once a PM approves.
+      </li>
+      <li>
+        Prevented AI hallucination by checking every customer quote against the source feedback, and
+        connected the workspace to Claude via MCP so a PM can ask questions and get answers backed by
+        real customer quotes.
+      </li>
+    </ul>
+
+    <div class="row">
+      <span><b>FounderCRM</b> – CRM for founder-led sales</span>
+      <a href="https://github.com/david-preziuso/FounderCRM">github.com/david-preziuso/FounderCRM</a>
+    </div>
+    <p class="stack">
+      Angular 19, Java 21 / Spring Boot, PostgreSQL, Gmail and Google Calendar APIs, OpenAI API
+    </p>
+    <ul>
+      <li>
+        Contacts, deal pipeline, inbox, and calendar with an AI assistant whose recommendations cite
+        stored records; email and calendar writes require user confirmation.
+      </li>
+    </ul>
+
+    <div class="row">
+      <span><b>Quant Research Agent</b> – autonomous stock-market research system</span>
+      <a href="https://github.com/david-preziuso/quant-agent">github.com/david-preziuso/quant-agent</a>
+    </div>
+    <p class="stack">Python, FastAPI, pandas, PostgreSQL, Next.js</p>
+    <ul>
+      <li>
+        Built an agent that proposes trading strategies, tests them nightly against 26 years of daily
+        data for 657 U.S. stocks and ETFs, and writes up the evidence; research only, it never trades.
+      </li>
+      <li>
+        Designed it to reject results that look good by luck: realistic per-stock trading costs,
+        Benjamini-Hochberg multiple-testing control, point-in-time S&amp;P 500 membership, and
+        pre-registered final tests.
+      </li>
+    </ul>
+
+    <div class="row">
+      <span><b>Chess Openings Cheat Sheet</b> – study tool for 25 classical openings</span>
+      <a href="https://david-preziuso.github.io/chess-playbook/">david-preziuso.github.io/chess-playbook</a>
+    </div>
+    <p class="stack">React, TypeScript, Vite, Tailwind CSS, chess.js</p>
+    <ul>
+      <li>
+        Plays each opening like a short video, then quizzes you on your side’s moves; a repertoire
+        tracks what to practice.
+      </li>
+    </ul>
+
+    <h2>Skills &amp; Certifications</h2>
+    <div class="skills">
+      <b>Languages</b><span>Java, TypeScript, Python, SQL (spoken: English, Spanish)</span>
+      <b>Frameworks</b><span>Spring Boot, Angular, React, Node.js, FastAPI, REST APIs, MuleSoft Anypoint</span>
+      <b>Data &amp; AI</b><span>PostgreSQL, pgvector / embeddings, pandas, Claude / OpenAI, MCP</span>
+      <b>Cloud &amp; DevOps</b><span>AWS, Docker, Kubernetes, Git / CI</span>
+      <b>Security</b><span>Prisma Cloud, SonarQube</span>
+      <b>Methodologies</b><span>Agile / SAFe</span>
+      <b>Certifications</b>
+      <span>
+        MuleSoft Certified Developer – Level 1; AWS Certified Cloud Practitioner; IBM Enterprise
+        Design Thinking Practitioner
+      </span>
+    </div>
+
+    <h2>Education</h2>
+    <div class="row">
+      <span><b>Gettysburg College</b> – B.S., Mathematical Economics; Minor in Data Science</span>
+      <span>Gettysburg, PA | May 2024</span>
+    </div>
+    <div class="row">
+      <span><b>Universidad Pablo de Olavide</b> – CIEE semester, International Business &amp; Culture</span>
+      <span>Seville, Spain | Fall 2022</span>
+    </div>
+
+    <h2>Leadership &amp; Involvement</h2>
+    <ul>
+      <li>
+        <b>Oriole Advocates:</b> Led a used athletic equipment drive for children in Venezuela,
+        Nicaragua, and Mexico, distributing 1,000+ pieces annually for 3 years; named “Birdland
+        Community Hero” at Camden Yards (2019).
+      </li>
+      <li>
+        <b>Success Won’t Wait:</b> Collected 750+ books annually for children across the
+        Mid-Atlantic region.
+      </li>
+    </ul>
+  </body>
+</html>
