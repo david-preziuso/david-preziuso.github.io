@@ -617,6 +617,26 @@ main {
   color: #b9a3f0;
 }
 
+/* Chess Openings Cheat Sheet: gold, matching the app's accent (#e2b15a) */
+
+.project-card--gold .project-media {
+  background: #12140f;
+}
+
+.project-card--gold .badge {
+  border-color: rgba(226, 177, 90, 0.6);
+  color: #e8c27a;
+}
+
+.project-card.project-card--gold p.project-highlight {
+  border-left-color: #e2b15a;
+  background: rgba(226, 177, 90, 0.08);
+}
+
+.project-card--gold .card-footer .link:not(.subtle) {
+  color: #e8c27a;
+}
+
 /* ProductPilot: green, matching its case study (#0e6b52), lightened for the dark background */
 
 .project-card--green .badge {
