@@ -31,7 +31,7 @@ You can also just open `index.html` directly in a browser without running any co
 
 Each project card supplies its title and links to the keyboard menu. Use Ctrl+K or ⌘K and search for the project name to verify both destinations. Update the corresponding case study and `llms.txt` when the implementation changes.
 
-- [Quant Research Agent](https://david-preziuso.github.io/case-studies/quant-agent/) includes the research decisions and rejected hypotheses.
 - [ProductPilot](https://david-preziuso.github.io/case-studies/productpilot/) follows one request from evidence to an issue.
 - [FounderCRM](https://david-preziuso.github.io/case-studies/foundercrm/) shows a sales conversation and its proposed actions.
+- [Quant Research Agent](https://david-preziuso.github.io/case-studies/quant-agent/) includes the research decisions and rejected hypotheses.
 - [Chess Playbook](https://david-preziuso.github.io/chess-playbook/) is deployed separately from its own repository.

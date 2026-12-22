@@ -1,0 +1,134 @@
+.doc {
+  overflow-wrap: anywhere;
+}
+
+.doc a {
+  color: var(--study-color);
+}
+
+.site-back {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-back a:hover, .site-back a:focus-visible {
+  text-decoration: underline;
+}
+
+.doc [id] {
+  scroll-margin-top: 5rem;
+}
+
+.study-nav {
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.study-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  min-height: 44px;
+  border-bottom: 1px solid #e6dfd3;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.study-nav a::after {
+  content: "↓";
+  margin-left: 0.5rem;
+}
+
+.study-nav a:hover, .study-nav a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.system-map {
+  margin: 1.25rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.system-map strong {
+  display: block;
+}
+
+.system-map > div, .system-map li {
+  border-radius: 0.5rem;
+  padding: 0.8rem;
+  background: #f3f1ec;
+}
+
+.system-map > div {
+  width: min(100%, 24rem);
+  margin: auto;
+}
+
+.system-map .service {
+  background: var(--study-color);
+  color: white;
+  position: relative;
+  margin-block: 1.25rem;
+}
+
+.system-map .service::before,
+.system-map .service::after,
+.system-map li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  height: 1.25rem;
+  bottom: 100%;
+  border-left: 1px solid var(--study-color);
+}
+
+.system-map .service::after {
+  top: 100%;
+}
+
+.system-map ul {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  padding: 1.25rem 0 0;
+  margin: 0;
+  position: relative;
+}
+
+.system-map ul::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(25% - 0.25rem) auto;
+  border-top: 1px solid var(--study-color);
+}
+
+.system-map li {
+  position: relative;
+}
+
+@media (max-width: 540px) {
+  .study-nav { grid-template-columns: 1fr; }
+  .doc .tldr { padding: 1rem; }
+  .doc th, .doc td { padding-inline: 0.3rem; }
+  .doc th:first-child, .doc td:first-child { width: 34%; }
+  .doc pre { white-space: pre-wrap; }
+  .system-map li { padding: 0.65rem 0.35rem; }
+}
+
+@media print {
+  .study-nav, .doc a {
+  color: var(--study-color);
+}
+
+.site-back { display: none; }
+  .system-map .service { color: black; }
+}

@@ -11,13 +11,22 @@ if (yearEl) {
 
 // Mobile navigation
 if (navToggle && navLinks) {
-  navToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
+  function setMenuOpen(open) {
+    navLinks.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  navToggle.addEventListener("click", () => setMenuOpen(!navLinks.classList.contains("open")));
+  navToggle.closest("nav").addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
   });
 
   navLinks.addEventListener("click", (event) => {
     if (event.target instanceof HTMLAnchorElement) {
-      navLinks.classList.remove("open");
+      setMenuOpen(false);
     }
   });
 }
@@ -189,6 +198,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   document.addEventListener("keydown", (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
+      if (document.querySelector(".preview-dialog[open]")) return;
       dialog.open ? close() : open();
     }
   });

@@ -230,8 +230,6 @@
     ::view-transition-group(*) { animation-duration: 0.28s; }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
       figure.dark img { background: #0b0f14; border-color: #d9d2e6; }
-    .code-link { color: #5b3fa3; font-weight: 650; text-decoration: none; }
-    .code-link:hover { text-decoration: underline; }
   </style>
   <script type="application/ld+json">
   {
@@ -254,10 +252,16 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../study.css"/>
+  <link rel="stylesheet" href="../../preview.css"/>
+  <script src="../../preview.js" defer></script>
 </head>
 <body>
-<div class="site-back"><a href="../../index.html#projects">← Back to David Preziuso</a></div>
-<div class="doc">
+  <div class="site-back">
+    <a href="../../index.html#projects">← All projects</a>
+    <a href="#contents">Contents</a>
+  </div>
+<main class="doc" style="--study-color: #5b3fa3">
 <section>
   <p class="kicker">Portfolio case study</p>
   <h1 style="view-transition-name: quant-agent-title">Quant Research Agent</h1>
@@ -266,74 +270,75 @@
   <aside class="tldr" aria-label="Summary">
     <p class="kicker">At a glance</p>
     <dl>
-      <dt>The problem</dt>
-      <dd>Test enough trading ideas on old data and some will look profitable by pure chance. An automated system that tests hundreds of them makes this worse.</dd>
       <dt>What I built</dt>
-      <dd>A research loop, end to end: market scanning, idea generation, event-study backtests with realistic costs, an evidence critic, nightly digests, pre-registered final tests, and forward tracking of frozen rules.</dd>
+      <dd>I built a nightly research system that proposes trading rules, tests them against historical prices and records the evidence for every decision.</dd>
+      <dt>Research result</dt>
+      <dd>I tested a reversal strategy from tech stocks across ten other sectors. It averaged 0.47% above its benchmark per event. Its p-value of 0.163 missed the 0.05 cutoff, so I left the final holdout untouched. <a href="https://github.com/david-preziuso/quant-agent/blob/main/docs/preregistration/2026-12-07-sector-laggard-replication.md">Read the test plan and results</a>.</dd>
       <dt>Stack</dt>
       <dd>Python · FastAPI · pandas / NumPy · PostgreSQL · SQLAlchemy / Alembic · APScheduler · Next.js · TypeScript · Docker</dd>
-      <dt>Code</dt>
-      <dd><a class="code-link" href="https://github.com/david-preziuso/quant-agent" target="_blank" rel="noopener noreferrer">github.com/david-preziuso/quant-agent</a></dd>
-      <dt>Key decisions</dt>
-      <dd>
-        <ul>
-          <li><strong>“Not proven” is the default.</strong> A result has to clear every evidence gate; no single good number promotes it.</li>
-          <li><strong>Every test counts.</strong> P-values are adjusted across every distinct trial ever run, so the hundredth idea faces a higher bar than the first.</li>
-          <li><strong>Costs you would actually pay.</strong> Each trade is charged a spread and market-impact cost from that stock’s own recent volatility and volume.</li>
-          <li><strong>One shot at unseen data.</strong> Final tests are written down before they run, and each final holdout can be used once.</li>
-        </ul>
-      </dd>
     </dl>
-    <p class="note">The walkthrough below is the running app on December 9, 2026, with 26 years of daily prices for 657 U.S. stocks and ETFs. It is research software only: it never places a trade.</p>
+    <p class="note">The December 9, 2026 walkthrough covers 26 years of daily prices for 657 U.S. stocks and ETFs. The system never places trades.</p>
   </aside>
-  <p>Quant Research Agent is a system I built to do what a careful quantitative researcher does: notice something unusual in the market, turn it into a testable rule, test it honestly, and write down what the evidence says. It runs on its own every night.</p>
-  <p><strong>The problem.</strong> Most backtests that look great fail when they meet new data. The edge was luck, an accident of the test period, a company that only looks like a winner because the losers dropped out of the data, or a profit that trading costs would have wiped out. The more ideas you test, the more of these you find.</p>
-  <p><strong>The solution.</strong> Every idea is tested as a set of independent events, hedged against the market, after realistic costs, using only data available on the day of the signal. A critic then checks the result against eight evidence gates, including a multiple-testing adjustment over every trial the system has run. Ideas that survive get a pre-registered final test on data they have never seen.</p>
-  <div class="path">
-    <article><p><strong>1. Propose</strong> Scan the market, generate ideas, and run them nightly.</p></article>
-    <article><p><strong>2. Test</strong> Backtest each idea as events, hedged and after costs.</p></article>
-    <article><p><strong>3. Judge</strong> Check eight evidence gates and keep a ledger of every trial.</p></article>
-    <article><p><strong>4. Decide</strong> Report the night, and give survivors one pre-registered test.</p></article>
-  </div>
+  <p class="kicker" id="contents">In this case study</p>
+  <nav class="study-nav" aria-labelledby="contents">
+    <a href="#run">Nightly research run</a>
+    <a href="#backtest">Backtest results</a>
+    <a href="#evidence">Evidence checks</a>
+    <a href="#replication">Pre-registered tests</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#decisions">Engineering decisions</a>
+    <a href="#limits">Research limitations</a>
+    <a href="https://github.com/david-preziuso/quant-agent">Source on GitHub</a>
+  </nav>
 </section>
 
 <section class="break">
   <p class="kicker">Stage 1 — Propose</p>
-  <h2>A research run every night</h2>
+  <h2 id="run">A research run every night</h2>
   <p>The overview page is where the evidence stands across every run. The autopilot starts a run at 5:00 PM each evening; a run can also be started by hand.</p>
   <figure class="dark">
-    <img src="shots/01-overview.png" alt="Research overview: autopilot healthy, next run December 9 at 5:00 PM; 95 experiments, 57 distinct trials, 0 on methodology v8, 56 tested on 10 or more stocks, 0 final holdouts used." width="2440" height="680" loading="lazy"/>
+    <a class="preview-link" href="shots/01-overview.png">
+      <img src="shots/01-overview.png" alt="Research overview: autopilot healthy, next run December 9 at 5:00 PM; 95 experiments, 57 distinct trials, 0 on methodology v8, 56 tested on 10 or more stocks, 0 final holdouts used." width="2440" height="680" loading="lazy"/>
+    </a>
     <figcaption><strong>The overview.</strong> 95 experiments, counted as 57 distinct trials so that re-tests do not count as new tries. “0 on methodology v8”: a fix to how results are measured had just shipped, so every earlier result is marked out of date and is being re-tested, three a night.</figcaption>
   </figure>
   <p>Each run is a pipeline of agents: market monitoring finds unusual moves, hypothesis generation turns them and known research families (momentum, low volatility, 52-week highs, reversals) into testable rules, research memory skips anything already tried, and planning fixes the test before any backtest runs.</p>
   <figure class="dark">
-    <img src="shots/02-run.png" alt="Research run page: 507 assets, 50 anomalies, 44 opportunities, 8 hypotheses, 8 results; outcomes 0 promising, 3 needs research, 0 insufficient, 5 rejected." width="2440" height="1090" loading="lazy"/>
+    <a class="preview-link" href="shots/02-run.png">
+      <img src="shots/02-run.png" alt="Research run page: 507 assets, 50 anomalies, 44 opportunities, 8 hypotheses, 8 results; outcomes 0 promising, 3 needs research, 0 insufficient, 5 rejected." width="2440" height="1090" loading="lazy"/>
+    </a>
     <figcaption><strong>One run, start to finish in 19 minutes.</strong> 507 assets scanned, 50 anomalies, 44 opportunities, 8 hypotheses, 8 results. Outcome: none promising, 3 need more research, 5 rejected. That ratio is normal.</figcaption>
   </figure>
 </section>
 
 <section class="break">
   <p class="kicker">Stage 2 — Test</p>
-  <h2>An honest backtest</h2>
+  <h2 id="backtest">An honest backtest</h2>
   <p>Every signal is an event: buy (or short) the stock at the next open, short (or buy) enough SPY to cancel its market exposure, hold for a fixed number of days, and pay costs on both sides. Overlapping events on the same stock are counted once for the statistics, and stocks are only tradable on days they were actually in the S&amp;P 500.</p>
   <figure class="dark">
-    <img src="shots/03-result-verdict.png" alt="Result page for low volatility in Information Technology: hypothesis confidence 85 out of 100, validation score 23 out of 100, classified needs more research." width="2100" height="850" loading="lazy"/>
+    <a class="preview-link" href="shots/03-result-verdict.png">
+      <img src="shots/03-result-verdict.png" alt="Result page for low volatility in Information Technology: hypothesis confidence 85 out of 100, validation score 23 out of 100, classified needs more research." width="2100" height="850" loading="lazy"/>
+    </a>
     <figcaption><strong>Confidence versus validation.</strong> Low-volatility tech stocks, held 20 days. The idea started at 85/100 confidence; the backtest scored it 23/100. The critic’s reasons are on the page: the 95% interval for the average trade (−0.01% to +0.17%) crosses zero, and the strategy trades too often for its edge.</figcaption>
   </figure>
   <p>Each result page then shows the evidence a skeptic would ask for: how the average trade develops day by day, whether one year carried it, and how it behaves in different markets.</p>
   <figure class="dark">
-    <img src="shots/04-evidence-charts.png" alt="Average return after a signal rises from about minus 0.2 percent on day 1 to plus 0.40 percent on day 40 with a wide band; returns by year with 2020 marked best; returns by market condition." width="2440" height="1320" loading="lazy"/>
+    <a class="preview-link" href="shots/04-evidence-charts.png">
+      <img src="shots/04-evidence-charts.png" alt="Average return after a signal rises from about minus 0.2 percent on day 1 to plus 0.40 percent on day 40 with a wide band; returns by year with 2020 marked best; returns by market condition." width="2440" height="1320" loading="lazy"/>
+    </a>
     <figcaption><strong>12-month momentum in tech stocks, held 40 days.</strong> The average trade ends +0.40% ahead of the market, but the shaded band still includes zero, and without its best year (2020) the edge falls to +0.08%. Verdict: not proven. This one is a methodology-v8 backtest that was not saved to the database.</figcaption>
   </figure>
   <figure class="dark">
-    <img src="shots/05-empirical-path.png" alt="Empirical path: return 150.90 percent, excess minus 6.29 percent, Sharpe 0.55, max drawdown minus 38.32 percent, with equity and drawdown curves." width="2100" height="830" loading="lazy"/>
+    <a class="preview-link" href="shots/05-empirical-path.png">
+      <img src="shots/05-empirical-path.png" alt="Empirical path: return 150.90 percent, excess minus 6.29 percent, Sharpe 0.55, max drawdown minus 38.32 percent, with equity and drawdown curves." width="2100" height="830" loading="lazy"/>
+    </a>
     <figcaption><strong>The same rule as a portfolio.</strong> Up 150.9% from 2011 to 2023, which sounds good until it is compared with the market: −6.29% excess return and a 38% drawdown. A raw return alone would have called this a winner.</figcaption>
   </figure>
 </section>
 
 <section class="break">
   <p class="kicker">Stage 3 — Judge</p>
-  <h2>Eight evidence gates</h2>
+  <h2 id="evidence">Eight evidence gates</h2>
   <div class="split wide">
     <div>
       <p>The critic grades every result against the same gates: sample quality, statistical evidence, validation in a later period, the final holdout, portfolio viability, implementation costs, robustness, and multiple testing.</p>
@@ -341,30 +346,44 @@
       <p>The multiple-testing gate adjusts the p-value (Benjamini-Hochberg) over the latest measurement of every distinct trial, and a deflated Sharpe ratio accounts for how many strategies were tried.</p>
     </div>
     <figure class="dark">
-      <img src="shots/06-evidence-gates.png" alt="Evidence gates for regime attribution for BIIB momentum: sample quality pass, statistical evidence fail, validation partial, final holdout not tested, portfolio viability fail, implementation costs partial, robustness not tested, multiple testing partial." width="1610" height="1230" loading="lazy"/>
+      <a class="preview-link" href="shots/06-evidence-gates.png">
+        <img src="shots/06-evidence-gates.png" alt="Evidence gates for regime attribution for BIIB momentum: sample quality pass, statistical evidence fail, validation partial, final holdout not tested, portfolio viability fail, implementation costs partial, robustness not tested, multiple testing partial." width="1610" height="1230" loading="lazy"/>
+      </a>
       <figcaption><strong>A rejection, explained.</strong> 106,202 events, 40,242 of them independent. Plenty of data, and it says the rule loses: −1.62% a trade.</figcaption>
     </figure>
   </div>
   <figure class="dark">
-    <img src="shots/07-experiments.png" alt="Experiments ledger: 95 experiments, 83 distinct ideas, 0 promising, each row with verdict, excess per event, p-value, adjusted p-value, out-of-sample result, evidence check dots, holdout status, and methodology version." width="2440" height="1880" loading="lazy"/>
+    <a class="preview-link" href="shots/07-experiments.png">
+      <img src="shots/07-experiments.png" alt="Experiments ledger: 95 experiments, 83 distinct ideas, 0 promising, each row with verdict, excess per event, p-value, adjusted p-value, out-of-sample result, evidence check dots, holdout status, and methodology version." width="2440" height="1880" loading="lazy"/>
+    </a>
     <figcaption><strong>The ledger of every trial.</strong> Each backtest keeps its verdict, raw and adjusted p-value, out-of-sample result, evidence checks, and the methodology version it was measured under. Re-tests are grouped under the idea they re-test.</figcaption>
   </figure>
 </section>
 
 <section class="break">
   <p class="kicker">Stage 4 — Decide</p>
-  <h2>Digests and pre-registered tests</h2>
+  <h2 id="replication">Digests and pre-registered tests</h2>
   <p>Each night ends with a digest of what was tested. An idea that keeps clearing the bar gets a pre-registration: a document, written before the test, fixing the data, the rule, and what counts as a pass. Each final holdout can be used once. A rule that passes is frozen and tracked on new signals, with a verdict date fixed in advance.</p>
   <figure class="dark">
-    <img src="shots/08-digest-preregistrations.png" alt="Latest autopilot digest table of eleven ideas with status, mean excess per event, p-value and side; two pre-registrations: volume-breakout short stopped before Stage B, sector-laggard reversal does not replicate." width="2440" height="1200" loading="lazy"/>
+    <a class="preview-link" href="shots/08-digest-preregistrations.png">
+      <img src="shots/08-digest-preregistrations.png" alt="Latest autopilot digest table of eleven ideas with status, mean excess per event, p-value and side; two pre-registrations: volume-breakout short stopped before Stage B, sector-laggard reversal does not replicate." width="2440" height="1200" loading="lazy"/>
+    </a>
     <figcaption><strong>Two pre-registrations so far, two honest “no”s.</strong> The volume-breakout short stopped before its final stage, and the sector-laggard reversal did not replicate in other sectors. No final holdout has been spent.</figcaption>
   </figure>
 </section>
 
 <section class="break">
   <p class="kicker">Architecture</p>
-  <h2>What is actually running</h2>
+  <h2 id="architecture">What is actually running</h2>
   <p>A FastAPI backend runs the agent pipeline and the scheduler; PostgreSQL stores prices, every hypothesis, backtest, and report; a Next.js app is the research workspace. Everything runs locally with Docker for the database.</p>
+  <figure class="system-map" aria-label="System architecture">
+    <div><strong>Next.js workspace</strong>Inspect hypotheses, charts and verdicts</div>
+    <div class="service"><strong>FastAPI backend</strong>Schedule research runs and serve results</div>
+    <ul>
+      <li><strong>Research pipeline</strong>Generate, backtest and evaluate rules</li>
+      <li><strong>PostgreSQL</strong>Prices, trials and reports</li>
+    </ul>
+  </figure>
   <table>
     <thead><tr><th>Piece</th><th>In this repository</th></tr></thead>
     <tbody>
@@ -379,7 +398,7 @@
 </section>
 
 <section class="break">
-  <h2>Key engineering decisions</h2>
+  <h2 id="decisions">Key engineering decisions</h2>
   <div class="decisions">
     <article><p><strong>Versioned methodology.</strong> Every result records the methodology version it was measured under. A fix that changes results bumps the version, and old results are re-tested instead of silently mixed in.</p></article>
     <article><p><strong>No hindsight.</strong> Features, costs, and index membership use only data available on the signal day. Stocks that later failed or left the index are tested too.</p></article>
@@ -388,7 +407,9 @@
     <article><p><strong>One shot at unseen data.</strong> Final holdouts and forward tests are fixed in writing before they run, so a test cannot be tuned or stopped early.</p></article>
     <article><p><strong>Odd numbers are bugs.</strong> One result was charged 2.3% each way in costs. The cause was a stock that left the S&amp;P 500 in 2011 whose ticker now belongs to an unrelated, barely traded security. Fixing it became methodology v8.</p></article>
   </div>
-  <h3>What this demo does not claim</h3>
+  <h3>Trade-off and next step</h3>
+  <p>Counting independent events reduces the apparent sample size, especially when many stocks move together. I’d compare the current uncertainty estimates with estimates that group observations by trading date.</p>
+  <h3 id="limits">Research limitations</h3>
   <ul>
     <li><strong>No idea has passed a final test.</strong> The system has not found a tradable edge, and it is not investment advice.</li>
     <li><strong>Ideas come from a rule-based generator</strong> in this walkthrough. An LLM path exists for writing hypotheses but no API key was configured, so no model call produced these results.</li>
@@ -401,7 +422,7 @@
     <p class="lede">The most useful answer it gives is usually “not proven,” and it can show you exactly why.</p>
   </div>
 </section>
-</div>
+</main>
 
 </body>
 </html>

@@ -91,7 +91,9 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=2026-12-22" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-22b" />
+    <link rel="stylesheet" href="./preview.css" />
+    <script src="./preview.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -107,10 +109,10 @@
           <span class="logo-text">David&nbsp;Preziuso</span>
         </a>
         <nav class="nav">
-          <button class="nav-toggle" aria-label="Toggle navigation">
+          <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
             <span></span><span></span>
           </button>
-          <ul class="nav-links">
+          <ul class="nav-links" id="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#experience">Experience</a></li>
@@ -146,22 +148,62 @@
                 </header>
                 <div class="about-copy">
                   <p>
-                    I build AI tools for research, product teams and founder-led sales.
-                    <a href="./case-studies/quant-agent/" class="about-inline-link">Quant Research Agent</a>
-                    tests market hypotheses,
-                    <a href="./case-studies/productpilot/" class="about-inline-link">ProductPilot</a>
-                    traces feature requests back to customers, and
-                    <a href="./case-studies/foundercrm/" class="about-inline-link">FounderCRM</a>
-                    flags deals that need a follow-up.
+                    I’m a full-stack developer at IBM Federal Consulting, maintaining and modernizing
+                    enterprise apps for the U.S. federal government with Angular, Java/Spring Boot, and
+                    PostgreSQL.
                   </p>
                   <p>
-                    At IBM, I modernize <a href="https://sam.gov/" class="about-inline-link">SAM.gov</a>
-                    and own security monitoring and remediation across 30+ microfrontends and backend services.
+                    On
+                    <a
+                      href="https://sam.gov/"
+                      class="about-inline-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >SAM.gov</a
+                    >, the system every business uses to register for federal contracts, I own
+                    security monitoring and remediation across 30+ microfrontends and backend services.
+                    On GSA’s
+                    <a
+                      href="https://www.go.gov/"
+                      class="about-inline-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >ETSNext</a
+                    >
+                    I worked on the MuleSoft integration layer, designing and deploying the API-led
+                    integrations that connect it to other systems, and on
+                    <a
+                      href="https://sam.gov/contracting"
+                      class="about-inline-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >FPDS</a
+                    >
+                    I worked as a business analyst, turning business requirements into acceptance
+                    criteria the dev team could build and test against.
+                  </p>
+                  <p>
+                    Outside of work I build full-stack side projects, most recently
+                    <a href="#projects" class="about-inline-link">ProductPilot</a>,
+                    <a href="#projects" class="about-inline-link">FounderCRM</a>, and
+                    <a href="#projects" class="about-inline-link">Quant Research Agent</a>, to go deeper on
+                    applied AI and data.
+                  </p>
+                  <p>
+                    I’m interested in AI-focused roles at fast-growing startups where I can own product
+                    and delivery end to end.
                   </p>
                 </div>
+                <div class="pill-row about-tags">
+                  <span class="pill">TypeScript / Angular</span>
+                  <span class="pill">Java / Spring Boot</span>
+                  <span class="pill">PostgreSQL + pgvector</span>
+                  <span class="pill">Claude / OpenAI</span>
+                  <span class="pill">Python</span>
+                  <span class="pill">Docker / AWS</span>
+                </div>
                 <div class="about-actions">
-                  <a href="#projects" class="btn about-btn-primary">View projects ↓</a>
-                  <a href="mailto:20davidpreziuso@gmail.com" class="btn about-btn-secondary">
+                  <a href="mailto:20davidpreziuso@gmail.com" class="btn about-btn-primary">
                     <svg class="about-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
                       <path
                         fill="currentColor"
@@ -225,144 +267,123 @@
           <h2>Selected projects</h2>
         </div>
         <div class="container projects-grid">
-          <article class="card project-card project-card--violet">
-            <a href="./case-studies/quant-agent/" class="project-media" tabindex="-1" aria-hidden="true">
-              <img
-                src="./images/quant-agent-evidence.jpg"
-                alt=""
-                width="1440"
-                height="850"
-                loading="lazy"
-              />
-            </a>
-            <div class="card-body">
-              <div class="card-header">
-                <h3 style="view-transition-name: quant-agent-title">Quant Research Agent</h3>
-                <span class="badge">Research</span>
-              </div>
-              <p>Does a market signal hold up outside the sector where it first appeared? I tested a reversal strategy across ten other sectors and documented why it failed the pre-registered test.</p>
-              <p class="project-highlight">The pooled result averaged +0.47% excess return per event. Its p-value of 0.163 missed the 0.05 threshold, so I left the final holdout untouched.</p>
-              <ul class="pill-row small">
-                <li class="pill">Python</li>
-                <li class="pill">FastAPI</li>
-                <li class="pill">pandas</li>
-                <li class="pill">PostgreSQL</li>
-                <li class="pill">Next.js</li>
-                <li class="pill">Claude Code</li>
-              </ul>
-              <div class="card-footer">
-                <a href="./case-studies/quant-agent/" class="link">Read the case study →</a>
-                <a
-                  href="https://github.com/david-preziuso/quant-agent"
-                  class="link subtle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Code</a
-                >
-              </div>
-            </div>
-          </article>
-
           <article class="card project-card project-card--green">
-            <a href="./case-studies/productpilot/" class="project-media" tabindex="-1" aria-hidden="true">
-              <img
-                src="./images/productpilot-insights.jpg"
-                alt=""
-                width="1440"
-                height="850"
-                loading="lazy"
-              />
+            <a href="./case-studies/productpilot/shots/05-insights.png" class="project-media preview-link" aria-label="Enlarge ProductPilot screenshot">
+              <img src="./case-studies/productpilot/shots/05-insights.png" alt="ProductPilot insights showing common complaints and requested features"
+                width="2880" height="1800" loading="lazy" />
             </a>
             <div class="card-body">
               <div class="card-header">
                 <h3 style="view-transition-name: productpilot-title">ProductPilot</h3>
                 <span class="badge">Product ops</span>
               </div>
-              <p>Collects feedback, groups recurring requests and carries customer quotes into requirements and engineering tickets.</p>
-              <p class="project-highlight">An assistant can draft a proposal through MCP. A person approves the requirements and decides whether to publish an issue to GitHub or Jira.</p>
+              <p>Turns customer feedback into prioritized features, requirements and draft engineering tickets.</p>
+              <p class="project-highlight">I built a check that verifies each customer quote against the original feedback.</p>
               <ul class="pill-row small">
                 <li class="pill">Angular</li>
                 <li class="pill">Spring Boot</li>
                 <li class="pill">PostgreSQL</li>
                 <li class="pill">pgvector</li>
                 <li class="pill">MCP</li>
-                <li class="pill">Claude Code</li>
               </ul>
               <div class="card-footer">
-                <a href="./case-studies/productpilot/" class="link">Read the case study →</a>
+                <a href="./case-studies/productpilot/" class="link" aria-label="Read the ProductPilot case study">Case study →</a>
                 <a
                   href="https://github.com/david-preziuso/ProductPilot"
                   class="link subtle"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Code</a
+                  aria-label="ProductPilot on GitHub"
+                  >GitHub</a
                 >
               </div>
             </div>
           </article>
 
           <article class="card project-card project-card--blue">
-            <a href="./case-studies/foundercrm/" class="project-media" tabindex="-1" aria-hidden="true">
-              <img src="./case-studies/foundercrm/shots/03-inbox.png" alt="" width="2880" height="1800" loading="lazy" />
+            <a href="./case-studies/foundercrm/shots/02-home.png" class="project-media preview-link" aria-label="Enlarge FounderCRM screenshot">
+              <img src="./case-studies/foundercrm/shots/02-home.png" alt="FounderCRM daily briefing showing priority actions and the sales pipeline"
+                width="2880" height="1800" loading="lazy" />
             </a>
             <div class="card-body">
               <div class="card-header">
                 <h3 style="view-transition-name: foundercrm-title">FounderCRM</h3>
                 <span class="badge">Sales</span>
               </div>
-              <p>Connects contacts, email and calendar activity so a founder can see which deals need attention today.</p>
-              <p class="project-highlight">Each suggested action includes the evidence behind it. The founder reviews changes before a deal moves or a message goes out.</p>
+              <p>Helps founders see which deals need a follow-up and draft replies from their inbox.</p>
+              <p class="project-highlight">Each suggestion cites the message behind it. The API requires confirmation before sending email.</p>
               <ul class="pill-row small">
-                <li class="pill">Angular 19</li>
+                <li class="pill">Angular</li>
                 <li class="pill">Spring Boot</li>
                 <li class="pill">PostgreSQL</li>
-                <li class="pill">Gmail / Calendar</li>
+                <li class="pill">Google APIs</li>
                 <li class="pill">OpenAI</li>
               </ul>
               <div class="card-footer">
-                <a href="./case-studies/foundercrm/" class="link">Read the case study →</a>
+                <a href="./case-studies/foundercrm/" class="link" aria-label="Read the FounderCRM case study">Case study →</a>
                 <a
                   href="https://github.com/david-preziuso/FounderCRM"
                   class="link subtle"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Code</a
+                  aria-label="FounderCRM on GitHub"
+                  >GitHub</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card project-card--violet">
+            <a href="./images/quant-agent-evidence.jpg" class="project-media preview-link" aria-label="Enlarge Quant Research Agent screenshot">
+              <img src="./images/quant-agent-evidence.jpg" alt="Quant Research Agent showing a stock research chart"
+                width="1440" height="850" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <div class="card-header">
+                <h3 style="view-transition-name: quant-agent-title">Quant Research Agent</h3>
+                <span class="badge">Research</span>
+              </div>
+              <p>Tests stock market hypotheses against historical data and records why a strategy passes or fails.</p>
+              <p class="project-highlight">I kept the final test data untouched after a 0.47% average excess return failed to reach statistical significance.</p>
+              <ul class="pill-row small">
+                <li class="pill">Python</li>
+                <li class="pill">FastAPI</li>
+                <li class="pill">pandas</li>
+                <li class="pill">PostgreSQL</li>
+                <li class="pill">Next.js</li>
+              </ul>
+              <div class="card-footer">
+                <a href="./case-studies/quant-agent/" class="link" aria-label="Read the Quant Research Agent case study">Case study →</a>
+                <a
+                  href="https://github.com/david-preziuso/quant-agent"
+                  class="link subtle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Quant Research Agent on GitHub"
+                  >GitHub</a
                 >
               </div>
             </div>
           </article>
 
           <article class="card project-card project-card--gold">
-            <a
-              href="https://david-preziuso.github.io/chess-playbook/"
-              class="project-media"
-              tabindex="-1"
-              aria-hidden="true"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="./images/chess-playbook-player.jpg"
-                alt=""
-                width="1440"
-                height="850"
-                loading="lazy"
-              />
+            <a href="./images/chess-playbook-player.jpg" class="project-media preview-link" aria-label="Enlarge Chess Openings Cheat Sheet screenshot">
+              <img src="./images/chess-playbook-player.jpg" alt="Chess opening player showing the Italian Game and its move list"
+                width="1440" height="850" loading="lazy" />
             </a>
             <div class="card-body">
               <div class="card-header">
                 <h3>Chess Openings Cheat Sheet</h3>
                 <span class="badge">Learning</span>
               </div>
-              <p>Watch a line, then play your side against the book. Study 25 openings and save your repertoire in the browser without an account.</p>
-              <p class="project-highlight">Using a hint costs first-try credit. The tests replay every line with chess.js to catch illegal moves.</p>
+              <p>Learn 25 chess openings by watching a line, then playing it from memory.</p>
+              <p class="project-highlight">Automated tests replay every line with chess.js to catch illegal moves.</p>
               <ul class="pill-row small">
                 <li class="pill">React</li>
                 <li class="pill">TypeScript</li>
                 <li class="pill">Vite</li>
                 <li class="pill">Tailwind CSS</li>
                 <li class="pill">chess.js</li>
-                <li class="pill">Claude Code</li>
               </ul>
               <div class="card-footer">
                 <a
@@ -370,14 +391,15 @@
                   class="link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Try it →</a
+                  >Play openings →</a
                 >
                 <a
                   href="https://github.com/david-preziuso/chess-playbook"
                   class="link subtle"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Code</a
+                  aria-label="Chess Openings Cheat Sheet on GitHub"
+                  >GitHub</a
                 >
               </div>
             </div>
@@ -389,39 +411,36 @@
       <section id="experience" class="section">
         <div class="container section-header">
           <h2>Experience</h2>
-          <p>Full-stack delivery on large federal systems at IBM Consulting.</p>
         </div>
         <div class="container timeline">
           <article class="timeline-item">
             <div class="timeline-meta">
-              <span class="timeline-role">Full-Stack Developer</span>
+              <h3 class="timeline-role">Full-Stack Developer</h3>
               <span class="timeline-company">IBM Federal Consulting · United States</span>
               <span class="timeline-dates">Jul 2024 – Present</span>
             </div>
-            <ul class="timeline-points">
-              <li>
-                <strong>SAM.gov:</strong> own Prisma Cloud / SonarQube vulnerability monitoring and
-                remediation across 30+ microfrontends and backend services; maintain Angular and
-                Spring Boot services, resolve defects, manage PostgreSQL schemas, and ship
-                microfrontend deployments.
-              </li>
-              <li>
-                <strong>ETSNext:</strong> designed and deployed API-led integrations on MuleSoft
-                Anypoint, and fixed defects on tight timelines with BA, architecture, and SAP partners.
-              </li>
-              <li>
-                <strong>FPDS:</strong> business analyst. Gathered business requirements and wrote
-                acceptance criteria for the dev team, plus documentation and stakeholder reporting.
-              </li>
-              <li>
-                <strong>Army account:</strong> part-time Business Operations Manager, working on the
-                business side of delivery.
-              </li>
-            </ul>
+            <div class="engagements">
+              <section>
+                <h4>SAM.gov</h4>
+                <p>I own vulnerability monitoring and remediation across 30+ microfrontends and backend services. I also ship Angular updates and maintain Spring Boot APIs and PostgreSQL schemas.</p>
+              </section>
+              <section>
+                <h4>ETSNext</h4>
+                <p>I designed and deployed MuleSoft integrations and worked with business analysts, architects and SAP engineers to resolve defects across systems.</p>
+              </section>
+              <section>
+                <h4>FPDS</h4>
+                <p>As a business analyst, I translated stakeholder requirements into acceptance criteria that developers could build and test against.</p>
+              </section>
+              <section>
+                <h4>Army account</h4>
+                <p>Alongside my engineering work, I support the account’s delivery team as a part-time Business Operations Manager.</p>
+              </section>
+            </div>
           </article>
           <article class="timeline-item">
             <div class="timeline-meta">
-              <span class="timeline-role">Developer Intern</span>
+              <h3 class="timeline-role">Developer Intern</h3>
               <span class="timeline-company">IBM · Federal HCT / FEMA Risk Map</span>
               <span class="timeline-dates">May 2023 – Aug 2023</span>
             </div>
@@ -434,7 +453,7 @@
           </article>
           <article class="timeline-item">
             <div class="timeline-meta">
-              <span class="timeline-role">B.S. Mathematical Economics, Data Science minor</span>
+              <h3 class="timeline-role">B.S. Mathematical Economics, Data Science minor</h3>
               <span class="timeline-company">Gettysburg College</span>
               <span class="timeline-dates">Class of 2024</span>
             </div>
@@ -502,7 +521,7 @@
       </div>
     </dialog>
 
-    <script src="./script.js?v=2026-12-22"></script>
+    <script src="./script.js?v=2026-12-22b"></script>
     <script src="./hero-constellation.js?v=2026-12-08d" defer></script>
   </body>
 </html>

@@ -1,0 +1,82 @@
+.preview-link {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+}
+
+.preview-link::after {
+  content: "";
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #070e20d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7'/%3E%3C/svg%3E") center / 1.1rem no-repeat;
+}
+
+.preview-link:focus-visible {
+  outline: 3px solid #fb923c;
+  outline-offset: -4px;
+}
+
+html:has(.preview-dialog[open]) {
+  overflow: hidden;
+}
+
+.preview-dialog {
+  background: #0b1221;
+  padding: 0;
+  border: 1px solid #394353;
+  border-radius: 0.9rem;
+  max-width: 96vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+}
+
+.preview-dialog::backdrop {
+  background: rgba(1, 5, 15, 0.88);
+}
+
+.preview-toolbar {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: flex-end;
+  padding: 0.5rem;
+}
+
+.preview-toolbar button {
+  font: 500 0.9rem system-ui, sans-serif;
+  color: white;
+  background: #1e293b;
+  border: 1px solid #64748b;
+  border-radius: 0.6rem;
+  padding: 0 0.85rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.preview-frame {
+  max-width: 94vw;
+  max-height: calc(92vh - 64px);
+  max-height: calc(92dvh - 64px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.preview-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: inherit;
+  margin: auto;
+}
+
+.preview-frame.actual img {
+  max-width: none;
+  max-height: none;
+}
+
+@media print {
+  .preview-link::after, .preview-dialog { display: none; }
+}
