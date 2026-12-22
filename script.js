@@ -11,13 +11,22 @@ if (yearEl) {
 
 // Mobile navigation
 if (navToggle && navLinks) {
-  navToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
+  function setMenuOpen(open) {
+    navLinks.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  navToggle.addEventListener("click", () => setMenuOpen(!navLinks.classList.contains("open")));
+  navToggle.closest("nav").addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
   });
 
   navLinks.addEventListener("click", (event) => {
     if (event.target instanceof HTMLAnchorElement) {
-      navLinks.classList.remove("open");
+      setMenuOpen(false);
     }
   });
 }
@@ -38,7 +47,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
     window.scrollTo({
       top: offset,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   });
 });
@@ -73,10 +82,21 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     { group: "Sections", label: "Projects", hint: "#projects", section: "#projects" },
     { group: "Sections", label: "Experience", hint: "#experience", section: "#experience" },
     { group: "Sections", label: "Contact", hint: "#contact", section: "#contact" },
-    { group: "Projects", label: "ProductPilot case study", hint: "Case study", href: "./case-studies/productpilot/", keys: "ai feedback prd" },
-    { group: "Projects", label: "FounderCRM case study", hint: "Case study", href: "./case-studies/foundercrm/", keys: "ai crm sales" },
-    { group: "Projects", label: "ProductPilot code", hint: "GitHub", href: "https://github.com/david-preziuso/ProductPilot", external: true },
-    { group: "Projects", label: "FounderCRM code", hint: "GitHub", href: "https://github.com/david-preziuso/FounderCRM", external: true },
+    ...Array.from(document.querySelectorAll(".project-card")).flatMap((card) => {
+      const title = card.querySelector("h3").textContent.trim();
+      return Array.from(card.querySelectorAll(".card-footer a")).map((link) => {
+        const code = link.hostname === "github.com";
+        const hint = code ? "GitHub" : link.pathname.includes("/case-studies/") ? "Case study" : "Play";
+        return {
+          group: "Projects",
+          label: title + (code ? " code" : " " + hint.toLowerCase()),
+          href: link.href,
+          external: link.target === "_blank",
+          hint,
+          keys: card.querySelector(".card-body").textContent,
+        };
+      });
+    }),
     { group: "Links", label: "Resume", hint: "PDF", href: resumeHref, external: true, keys: "cv" },
     { group: "Links", label: "GitHub", hint: "Profile", href: "https://github.com/david-preziuso", external: true },
     { group: "Links", label: "LinkedIn", hint: "Profile", href: linkedinHref, external: true },
@@ -151,7 +171,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (item.section) {
       const target = document.querySelector(item.section);
       if (target) {
-        window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - 72, behavior: "smooth" });
+        window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - 72, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
     } else if (item.external) {
       window.open(item.href, "_blank", "noopener");
@@ -178,6 +198,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   document.addEventListener("keydown", (event) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
+      if (document.querySelector(".preview-dialog[open]")) return;
       dialog.open ? close() : open();
     }
   });

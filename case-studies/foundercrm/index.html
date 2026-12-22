@@ -53,7 +53,6 @@
     h2 { font-size: clamp(1.35rem, 2.5vw, 1.6rem); margin: 0 0 0.55rem; }
     h3 { font-size: 1.1rem; margin: 1.35rem 0 0.45rem; }
     p { margin: 0 0 0.85rem; max-width: 68ch; color: #2c2823; }
-    a { color: #245c84; }
     .kicker {
       font-size: 0.78rem;
       letter-spacing: 0.14em;
@@ -244,14 +243,18 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../study.css"/>
+  <link rel="stylesheet" href="../../preview.css"/>
+  <script src="../../preview.js" defer></script>
 </head>
 <body>
 
   <div class="site-back">
-    <a href="../../index.html#projects">← Back to David Preziuso</a>
+    <a href="../../index.html#projects">← All projects</a>
+    <a href="#contents">Contents</a>
   </div>
 
-<div class="doc">
+<main class="doc" style="--study-color: #245c84">
 <section>
   <p class="kicker">Portfolio case study</p>
   <h1 style="view-transition-name: foundercrm-title">FounderCRM</h1>
@@ -260,54 +263,44 @@
   <aside class="tldr" aria-label="Summary">
     <p class="kicker">At a glance</p>
     <dl>
-      <dt>The problem</dt>
-      <dd>Founders selling for themselves lose deals when follow-ups slip. The CRM only knows what someone remembered to type, so the pipeline is always a week behind the inbox.</dd>
       <dt>What I built</dt>
-      <dd>A full-stack CRM, end to end: a daily briefing, contacts, a kanban pipeline, an inbox, a calendar and task list, and an assistant. Recommendations come from the email, deals, tasks, and meetings already stored.</dd>
+      <dd>I built a daily sales briefing that turns inbox activity into suggested next steps. Follow a $48,000 demo deal from a prospect’s email to a draft reply, a pipeline update and a follow-up task.</dd>
+      <dt>Key decision</dt>
+      <dd>Each suggestion quotes the record behind it. The founder decides whether to act, and the API checks confirmation before sending an email or creating a calendar event.</dd>
       <dt>Stack</dt>
       <dd>Angular 19 · Java 21 / Spring Boot 3.5 · PostgreSQL 16 + Flyway · Gmail and Google Calendar adapters · OpenAI with a local fallback</dd>
-      <dt>Key decisions</dt>
-      <dd>
-        <ul>
-          <li><strong>The next action is the product.</strong> Home opens on what to do, not on a database.</li>
-          <li><strong>Every suggestion cites a record.</strong> Each priority action shows the sentence it came from.</li>
-          <li><strong>Pending until you accept.</strong> A stage change or follow-up happens only when the founder presses the button.</li>
-          <li><strong>A demo never pretends to deliver.</strong> Without Gmail, Send is disabled and a draft says “It was not sent.”</li>
-        </ul>
-      </dd>
     </dl>
-    <p class="note">The walkthrough below is the seeded demo workspace with the mock AI provider and no Google connection, so every screen can be reproduced from the repository.</p>
+    <p class="note">This walkthrough uses fictional data, mock AI and no Google connection. It shows the original demo. The <a href="https://github.com/david-preziuso/FounderCRM/pull/2">proposed update</a> distinguishes a meeting request from a confirmed booking.</p>
   </aside>
-  <p>FounderCRM is a database-backed CRM for early-stage founders and small B2B sales teams doing founder-led sales. The job is not a complete contact database. It is keeping every relationship and open deal moving with a clear next step.</p>
-  <p><strong>The problem.</strong> A founder’s pipeline lives in their inbox. A prospect writes “Can we schedule a demo next Thursday?” and the deal card still says Qualified until someone updates it by hand. Traditional CRMs reward data entry. Founders don’t have time for it.</p>
-  <p><strong>The solution.</strong> FounderCRM reads the conversations already on file and turns them into a short list of proposed actions: reply to this person, move this deal, prepare for this meeting. Each one quotes the message behind it. The founder accepts, dismisses, or edits. Nothing changes the pipeline or leaves the workspace without that click.</p>
-  <p>This walkthrough follows one deal through the Lumenpath demo workspace: <strong>Northstar platform rollout</strong>, a $48,000 opportunity with Olivia Chen, VP Operations at Northstar Labs. Screenshots are from the running app at 1440×900 and twice the device resolution. The companies and people are fictional seed data.</p>
-  <div class="path">
-    <article><p><strong>1. Brief</strong> Sign in and see what needs a decision today.</p></article>
-    <article><p><strong>2. Respond</strong> Read the thread and draft a reply from it.</p></article>
-    <article><p><strong>3. Update</strong> Accept the stage change and the follow-up the email implies.</p></article>
-    <article><p><strong>4. Follow through</strong> See the deal, contact, tasks, and assistant agree.</p></article>
-  </div>
-  <p class="kicker" style="margin-top:14px">Ten steps in the Northstar demo</p>
-  <div class="path">
-    <article><p><strong>Brief</strong> 1. Sign in. 2. Home briefing.</p></article>
-    <article><p><strong>Respond</strong> 3. Open the thread. 4. Draft a reply. 5. Save the draft.</p></article>
-    <article><p><strong>Update</strong> 6. Move the deal. 7. Create the follow-up.</p></article>
-    <article><p><strong>Follow through</strong> 8. Pipeline. 9. Contact record. 10. Tasks, meetings, and the assistant.</p></article>
-  </div>
+  <p class="kicker" id="contents">In this case study</p>
+  <nav class="study-nav" aria-labelledby="contents">
+    <a href="#briefing">Daily briefing</a>
+    <a href="#inbox">Inbox and reply</a>
+    <a href="#actions">Deal and follow-up</a>
+    <a href="#pipeline">Pipeline and tasks</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#decisions">Engineering decisions</a>
+    <a href="#limits">Demo limitations</a>
+    <a href="#local">Run locally</a>
+    <a href="https://github.com/david-preziuso/FounderCRM">Source on GitHub</a>
+  </nav>
 </section>
 
 <section class="break">
   <p class="kicker">Stage 1 — Brief</p>
-  <h2>Start from what needs a decision</h2>
+  <h2 id="briefing">Start from what needs a decision</h2>
   <h3>1. Sign in</h3>
   <figure>
-    <img src="shots/01-sign-in.png" alt="FounderCRM sign-in page with the headline “The CRM you never have to update” and a Try the demo button."/>
+    <a class="preview-link" href="shots/01-sign-in.png">
+      <img src="shots/01-sign-in.png" alt="FounderCRM sign-in page with the headline “The CRM you never have to update” and a Try the demo button." width="2880" height="720" loading="lazy"/>
+    </a>
     <figcaption><strong>Try the demo.</strong> One button signs into the seeded Lumenpath workspace as Alex Rivera, the founder. It needs no Gmail or OpenAI key. The session is an HttpOnly cookie. The browser never holds the token.</figcaption>
   </figure>
   <h3>2. Home briefing</h3>
   <figure>
-    <img src="shots/02-home.png" alt="Home dashboard with open pipeline $382,500, 13 active deals, 2 overdue follow-ups, 5 meetings, and a list of priority actions."/>
+    <a class="preview-link" href="shots/02-home.png">
+      <img src="shots/02-home.png" alt="Home dashboard with open pipeline $382,500, 13 active deals, 2 overdue follow-ups, 5 meetings, and a list of priority actions." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>Good afternoon, Alex.</strong> Open pipeline $382,500 across 13 active deals, 2 overdue follow-ups, and 5 meetings in the next 7 days. Priority actions are “Pending until you accept them.” Two of them are about Northstar: <em>Follow up with Olivia Chen</em> and <em>Move Northstar platform rollout to Meeting Scheduled</em>. Both quote the same sentence from her last email.</figcaption>
   </figure>
   <p>The briefing is not a model guess. A recommendation engine runs deterministic rules over stored mail, opportunities, tasks, and events. An inbound message with no reply becomes a follow-up. A phrase like “schedule a demo” is a meeting-request signal, and if the deal is behind that stage, it becomes a stage suggestion. Suggestions are de-duplicated per workspace and stay pending until someone decides.</p>
@@ -315,36 +308,46 @@
 
 <section class="break">
   <p class="kicker">Stage 2 — Respond</p>
-  <h2>The conversation is the record</h2>
+  <h2 id="inbox">The conversation is the record</h2>
   <h3>3. Open the thread</h3>
   <figure>
-    <img src="shots/03-inbox.png" alt="Inbox with the Northstar demo thread open: four messages between Alex Rivera and Olivia Chen, and a context panel showing the deal is Qualified."/>
+    <a class="preview-link" href="shots/03-inbox.png">
+      <img src="shots/03-inbox.png" alt="Inbox with the Northstar demo thread open: four messages between Alex Rivera and Olivia Chen, and a context panel showing the deal is Qualified." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>Northstar demo, four messages.</strong> Alex’s intro, Olivia’s question about onboarding, Alex’s answer, and her reply: “Sounds good. Can we schedule a demo next Thursday?” The panel on the right links the contact and the deal, which still reads <strong>Qualified</strong>. The page header says it plainly: “Demo mailbox. Nothing here is delivered outside FounderCRM.”</figcaption>
   </figure>
   <h3>4. Draft a reply</h3>
   <figure>
-    <img src="shots/04-draft.png" alt="Draft follow-up dialog with a subject and message that quotes Olivia’s question. Send is disabled."/>
+    <a class="preview-link" href="shots/04-draft.png">
+      <img src="shots/04-draft.png" alt="Draft follow-up dialog with a subject and message that quotes Olivia’s question. Send is disabled." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>A draft, written from the thread.</strong> The message quotes Olivia’s question back so the founder can see what it is answering. Every field is editable. The note under the message reads “Demo mode can copy or save this draft. It will not send email.” and <strong>Send is disabled</strong> because no Gmail account with send permission is connected.</figcaption>
   </figure>
   <h3>5. Save the draft</h3>
   <figure>
-    <img src="shots/05-draft-saved.png" alt="The thread now ends with an outbound message marked DRAFT, and a toast reading “Draft saved in FounderCRM. It was not sent.”"/>
+    <a class="preview-link" href="shots/05-draft-saved.png">
+      <img src="shots/05-draft-saved.png" alt="The thread now ends with an outbound message marked DRAFT, and a toast reading “Draft saved in FounderCRM. It was not sent.”" width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>“Draft saved in FounderCRM. It was not sent.”</strong> The reply joins the thread as <code>OUTBOUND · DRAFT</code>, not SENT. The API enforces the same rule as the button: a send request needs <code>confirm=true</code> and a Gmail connection with the send scope, or it returns <code>422 SEND_UNAVAILABLE</code> and nothing is marked sent.</figcaption>
   </figure>
 </section>
 
 <section class="break">
   <p class="kicker">Stage 3 — Update</p>
-  <h2>Accept what the email already said</h2>
+  <h2 id="actions">Accept what the email already said</h2>
   <h3>6. Move the deal</h3>
   <figure>
-    <img src="shots/06-stage-move.png" alt="Home after pressing Move: the Northstar stage suggestion is gone, the pipeline shows 2 deals in Meeting Scheduled, and Recent activity shows Moved to Meeting Scheduled."/>
+    <a class="preview-link" href="shots/06-stage-move.png">
+      <img src="shots/06-stage-move.png" alt="Home after pressing Move: the Northstar stage suggestion is gone, the pipeline shows 2 deals in Meeting Scheduled, and Recent activity shows Moved to Meeting Scheduled." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>One click: Qualified → Meeting Scheduled.</strong> After <em>Move</em>, the toast reads “Recommendation applied.” The suggestion leaves the list, the pipeline bars shift (Qualified 3 → 2, Meeting Scheduled 1 → 2), and Recent activity records the change above the saved draft. Open pipeline is unchanged at $382,500 because both stages are open.</figcaption>
   </figure>
   <p>Accepting a stage recommendation calls the same stage-change service as dragging the card on the board, so there is one code path for moving a deal. The engine only suggests forward moves on open deals, or Closed Lost when the message says so (“not a fit”, “chose another”). Older, weaker signals never suggest moving a deal backward.</p>
   <h3>7. Create the follow-up</h3>
   <figure>
-    <img src="shots/07-follow-up.png" alt="Home after pressing Do it on the Olivia follow-up: Recent activity shows Follow-up created, and Coming up lists Follow up with Olivia Chen at Northstar Labs as a task."/>
+    <a class="preview-link" href="shots/07-follow-up.png">
+      <img src="shots/07-follow-up.png" alt="Home after pressing Do it on the Olivia follow-up: Recent activity shows Follow-up created, and Coming up lists Follow up with Olivia Chen at Northstar Labs as a task." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>The follow-up becomes a task.</strong> <em>Do it</em> on “Follow up with Olivia Chen” creates a task due the next day. It appears in Coming up beside the Northstar demo meeting, and Recent activity now reads: draft saved, moved to Meeting Scheduled, follow-up created.</figcaption>
   </figure>
   <table>
@@ -360,15 +363,19 @@
 
 <section class="break">
   <p class="kicker">Stage 4 — Follow through</p>
-  <h2>Every screen tells the same story</h2>
+  <h2 id="pipeline">Every screen tells the same story</h2>
   <h3>8. Pipeline</h3>
   <figure>
-    <img src="shots/08-deals.png" alt="Deals kanban board with Northstar platform rollout, $48,000, now in the Meeting Scheduled column."/>
+    <a class="preview-link" href="shots/08-deals.png">
+      <img src="shots/08-deals.png" alt="Deals kanban board with Northstar platform rollout, $48,000, now in the Meeting Scheduled column." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>Northstar platform rollout is in Meeting Scheduled.</strong> The column now holds 2 deals worth $75,500; Qualified is down to 2 deals worth $34,000. Nobody dragged the card. The board is the same data the briefing changed. Copperline’s card carries a “Quiet 14+ days” flag, the stale rule applied to any open deal with no activity for two weeks.</figcaption>
   </figure>
   <h3>9. Contact record</h3>
   <figure>
-    <img src="shots/09-contact.png" alt="Olivia Chen contact page: opportunity in Meeting Scheduled, open follow-up task, Northstar demo meeting, relationship summary, and a timeline with Follow-up created, Moved to Meeting Scheduled, and Draft saved."/>
+    <a class="preview-link" href="shots/09-contact.png">
+      <img src="shots/09-contact.png" alt="Olivia Chen contact page: opportunity in Meeting Scheduled, open follow-up task, Northstar demo meeting, relationship summary, and a timeline with Follow-up created, Moved to Meeting Scheduled, and Draft saved." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>Olivia Chen, after the run.</strong> The opportunity reads Meeting Scheduled. Tasks and meetings list the open follow-up and the Northstar demo on Dec 7. The timeline, newest first: follow-up created, Qualified → Meeting Scheduled, draft saved. The relationship summary names its signals (“an interest signal, a meeting request”) and says it was “Generated by the mock assistant from stored activity only.”</figcaption>
   </figure>
 </section>
@@ -376,12 +383,16 @@
 <section class="break">
   <h3>10. Tasks, meetings, and the assistant</h3>
   <figure>
-    <img src="shots/10-tasks.png" alt="Calendar Tasks tab with Overdue, Open, and Upcoming meetings columns. The new Olivia follow-up is in Open; the Northstar demo is first under Upcoming meetings, marked FounderCRM only."/>
+    <a class="preview-link" href="shots/10-tasks.png">
+      <img src="shots/10-tasks.png" alt="Calendar Tasks tab with Overdue, Open, and Upcoming meetings columns. The new Olivia follow-up is in Open; the Northstar demo is first under Upcoming meetings, marked FounderCRM only." width="2880" height="1800" loading="lazy"/>
+    </a>
     <figcaption><strong>Tasks view.</strong> Overdue (2), Open (7, including the new Olivia follow-up), and Upcoming meetings (5). The Northstar demo is first, labeled <strong>FounderCRM only</strong>: it is stored locally and was not written to Google, because Calendar is not connected.</figcaption>
   </figure>
   <div class="split">
     <figure>
-      <img src="shots/11-new-meeting.png" alt="Schedule meeting dialog explaining it saves in FounderCRM and is sent to Google only when Calendar is connected and after confirmation. The button reads Confirm and save."/>
+      <a class="preview-link" href="shots/11-new-meeting.png">
+        <img src="shots/11-new-meeting.png" alt="Schedule meeting dialog explaining it saves in FounderCRM and is sent to Google only when Calendar is connected and after confirmation. The button reads Confirm and save." width="1180" height="820" loading="lazy"/>
+      </a>
     </figure>
     <div>
       <p><strong>Confirm and save.</strong> Scheduling a meeting says where it will go before it goes there: “This saves in FounderCRM. It is sent to Google only when Calendar is connected, and only after you confirm.”</p>
@@ -389,7 +400,9 @@
     </div>
   </div>
   <figure>
-    <img src="shots/12-assistant.png" alt="Ask FounderCRM answering What should I focus on today with meetings to prepare, open tasks, and upcoming meetings, plus quick-action chips. Provider: mock."/>
+    <a class="preview-link" href="shots/12-assistant.png">
+      <img src="shots/12-assistant.png" alt="Ask FounderCRM answering What should I focus on today with meetings to prepare, open tasks, and upcoming meetings, plus quick-action chips. Provider: mock." width="2416" height="1180" loading="lazy"/>
+    </a>
     <figcaption><strong>“What should I focus on today?”</strong> The answer is built from the records loaded for the question: meetings to prepare, open tasks, and the week’s meetings, including the Northstar demo. Suggested actions under the answer open the contact where one is attached. The footer reads <strong>Provider: mock</strong>. The page header sets the rule: “Suggestions are not actions until you confirm them.”</figcaption>
   </figure>
   <table>
@@ -406,8 +419,16 @@
 
 <section class="break">
   <p class="kicker">Architecture</p>
-  <h2>What is actually running</h2>
+  <h2 id="architecture">What is actually running</h2>
   <p>FounderCRM is a modular monolith. The Angular app talks to one Spring Boot API, and PostgreSQL is the system of record. There is no separate cache, queue, or microservice. AI, mail, and calendar each sit behind an interface with a live adapter and a demo adapter, so the product works the same way with or without credentials.</p>
+  <figure class="system-map" aria-label="System architecture">
+    <div><strong>Angular workspace</strong>Review a suggestion and confirm an action</div>
+    <div class="service"><strong>Spring Boot API</strong>Check workspace access and apply sales rules</div>
+    <ul>
+      <li><strong>PostgreSQL</strong>Contacts, deals and activity</li>
+      <li><strong>Provider adapters</strong>AI, email and calendar</li>
+    </ul>
+  </figure>
   <table>
     <thead><tr><th>Piece</th><th>In this repository</th></tr></thead>
     <tbody>
@@ -422,7 +443,7 @@
 </section>
 
 <section class="break">
-  <h2>Key engineering decisions</h2>
+  <h2 id="decisions">Key engineering decisions</h2>
   <div class="decisions">
     <article><p><strong>Rules before models.</strong> Recommendations come from deterministic rules over stored records, so the same inbox always produces the same briefing. A model can write prose; it does not decide what is urgent.</p></article>
     <article><p><strong>One path for every change.</strong> Accepting a stage suggestion and dragging a card call the same service and write the same activity record.</p></article>
@@ -431,7 +452,9 @@
     <article><p><strong>Scoped mail sync.</strong> Gmail sync queries only prospect addresses, drops messages that match no prospect, and skips provider ids already stored. An expired token marks the connection, not the request, as failed.</p></article>
     <article><p><strong>No invented dates.</strong> “Let’s reconnect early December” becomes a request to pick a date, not a guessed deadline.</p></article>
   </div>
-  <h3>What this demo does not claim</h3>
+  <h3>Trade-off and next step</h3>
+  <p>Rules make the briefing predictable, but ambiguous replies can still lead to a premature recommendation. I’d test reschedules, cancellations and tentative responses against a set of labeled conversations.</p>
+  <h3 id="limits">Demo limitations</h3>
   <ul>
     <li><strong>The AI</strong> in these screenshots is the mock provider: rules and templates over stored records. The OpenAI adapter exists and is used only when <code>AI_PROVIDER=openai</code> and a key are set.</li>
     <li><strong>Email</strong> is seeded demo mail. No message was sent. Send works only with a connected Gmail account that granted the send scope.</li>
@@ -444,7 +467,7 @@
 
 <section class="break">
   <p class="kicker">Run it yourself</p>
-  <h2>The same demo, on your machine</h2>
+  <h2 id="local">The same demo, on your machine</h2>
   <p>Every screen above comes from the seeded workspace. No Google or OpenAI credentials are needed. With Docker, JDK 21, and Node 20:</p>
   <pre><code>git clone https://github.com/david-preziuso/FounderCRM
 cd FounderCRM
@@ -458,7 +481,7 @@ docker compose up -d                 # PostgreSQL on port 5434
     <p class="closing-line">FounderCRM helps founders spend less time updating a CRM and more time talking to customers.</p>
   </div>
 </section>
-</div>
+</main>
 
 </body>
 </html>

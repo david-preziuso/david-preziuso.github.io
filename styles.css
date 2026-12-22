@@ -11,7 +11,7 @@
   --warm-glow: rgba(249, 115, 22, 0.45);
   --text: #f9fafb;
   --text-muted: #9ca3af;
-  --text-soft: #6b7280;
+  --text-soft: #939cac;
   --constellation: #94a3b8;
   --danger: #fb7185;
   --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.7);
@@ -87,10 +87,6 @@ main {
   background: radial-gradient(circle at top, rgba(249, 115, 22, 0.05), transparent 55%);
   pointer-events: none;
   z-index: -1;
-}
-
-.section-header {
-  margin-bottom: 2.5rem;
 }
 
 .section-header h2 {
@@ -395,6 +391,19 @@ main {
 }
 
 /* Projects */
+#projects, #experience, #contact {
+  scroll-margin-top: var(--nav-height);
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+}
+
+#projects {
+  padding-top: 1rem;
+}
+
+.section-header {
+  margin-bottom: 1.35rem;
+}
+
 
 .projects-grid {
   display: grid;
@@ -426,6 +435,7 @@ main {
 
 .card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 0.7rem;
@@ -434,7 +444,7 @@ main {
 
 .card-header h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.12rem;
 }
 
 .badge {
@@ -457,11 +467,11 @@ main {
 }
 
 .link {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent-strong);
-}
-
-.link {
   font-weight: 500;
 }
 
@@ -479,7 +489,7 @@ main {
 }
 
 .card-body {
-  padding: 1.25rem 1.35rem 1.35rem;
+  padding: 1.15rem clamp(1rem, 2vw, 1.35rem) 0.65rem;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -506,68 +516,8 @@ main {
   transition: transform 0.35s ease;
 }
 
-.project-card:hover .project-media img {
+.project-media:hover img {
   transform: scale(1.02);
-}
-
-.project-media--type {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 1.5rem 1.75rem;
-  background: #f4efe6;
-  color: #1c1915;
-}
-
-.type-kicker {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #a0521d;
-}
-
-.type-line {
-  font-family: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  font-size: clamp(1.35rem, 1.2vw + 1rem, 1.7rem);
-  line-height: 1.15;
-  font-weight: 600;
-  max-width: 16ch;
-}
-
-.type-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.35rem;
-}
-
-.type-list span {
-  font-size: 0.76rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(28, 25, 21, 0.18);
-  background: rgba(255, 255, 255, 0.6);
-}
-
-/* FounderCRM: blue, matching its case study (#245c84) */
-
-.project-card--blue .project-media--type {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(140, 190, 230, 0.28), transparent 45%),
-    linear-gradient(140deg, #1b4565 0%, #245c84 55%, #2e6f9d 100%);
-  color: #f3f8fc;
-}
-
-.project-card--blue .type-kicker {
-  color: #a9cbe6;
-}
-
-.project-card--blue .type-list span {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e6f0f8;
 }
 
 .project-card--blue .badge {
@@ -585,23 +535,6 @@ main {
 }
 
 /* Quant Research Agent: violet, matching its case study (#5b3fa3) */
-
-.project-card--violet .project-media--type {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(190, 165, 240, 0.26), transparent 45%),
-    linear-gradient(140deg, #3a2770 0%, #5b3fa3 55%, #6c50b8 100%);
-  color: #f6f3fc;
-}
-
-.project-card--violet .type-kicker {
-  color: #cdbdf2;
-}
-
-.project-card--violet .type-list span {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: #ece6fa;
-}
 
 .project-card--violet .badge {
   border-color: rgba(167, 139, 230, 0.6);
@@ -714,10 +647,38 @@ main {
   margin-bottom: 0.4rem;
 }
 
-.timeline-role {
-  display: block;
-  font-weight: 500;
+.engagements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin: 1.25rem 0 0.75rem;
+}
+
+.engagements section {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.engagements h4 {
+  margin: 0 0 0.35rem;
+  color: var(--accent-strong);
   font-size: 0.98rem;
+}
+
+.engagements p, .project-card p {
+  line-height: 1.55;
+}
+
+.engagements p {
+  margin: 0;
+  color: #bec6d3;
+  font-size: 0.92rem;
+}
+
+.timeline-role {
+  margin: 0 0 0.3rem;
+  font-weight: 600;
+  font-size: 1.12rem;
 }
 
 .timeline-company {
@@ -786,7 +747,7 @@ main {
 
 .btn.primary {
   background: var(--warm);
-  color: #fff;
+  color: #130d08;
   box-shadow: 0 12px 30px var(--warm-glow);
 }
 
@@ -870,11 +831,13 @@ main {
     transform-origin: top right;
     transform: scale(0.95);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transition: opacity 0.16s ease, transform 0.16s ease;
   }
 
   .nav-links.open {
+    visibility: visible;
     opacity: 1;
     transform: scale(1);
     pointer-events: all;
@@ -894,10 +857,6 @@ main {
 
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-media--type {
-    aspect-ratio: auto;
   }
 
   .timeline-item {
@@ -1182,14 +1141,18 @@ main {
     navigation: none;
   }
 
+  html, body { scroll-behavior: auto; }
+  .project-media img, .nav-links { transition: none; }
+  .project-media:hover img { transform: none; }
+
   .cmdk[open] {
     animation: none;
   }
 
-  /* Keep the fades, drop the movement */
-  :root,
-  .reveal {
-    --rise: 0px;
+  .about-photo, .about-heading, .about-copy, .about-tags, .about-actions,
+  .reveal.is-visible, .reveal:not(.is-visible) {
+    animation: none;
+    opacity: 1;
   }
 }
 
