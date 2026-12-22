@@ -464,8 +464,8 @@
 <section class="break" id="mcp">
   <p class="kicker">Beyond the app</p>
   <h2>Ask Claude about the workspace (MCP)</h2>
-  <p>ProductPilot also runs a read-only <strong>Model Context Protocol (MCP) server</strong>, the open standard AI assistants use to connect to outside apps. A PM can open Claude and ask <em>“What are customers most frustrated about this month? Quote them.”</em> Claude calls ProductPilot’s tools and answers from the workspace, with verbatim quotes and the ids to check them.</p>
-  <p>The split of work is the point: <strong>the model does the reasoning, and the server only reads data.</strong> Each tool is a thin wrapper around a service the app already uses, so there is no second copy of the business logic.</p>
+  <p>ProductPilot also runs a <strong>Model Context Protocol (MCP) server</strong>, the open standard AI assistants use to connect to outside apps. A PM can open Claude and ask <em>“What are customers most frustrated about this month? Quote them.”</em> Claude calls ProductPilot’s tools and answers from the workspace, with verbatim quotes and the ids to check them.</p>
+  <p><strong>Read-only tokens support research. Draft access adds three tools.</strong> An assistant can propose an opportunity, draft a PRD or edit a draft. Approval and publication stay with a person. Each tool is a thin wrapper around a service the app already uses, so there is no second copy of the business logic.</p>
   <div class="path">
     <article><p><strong>1. Ask</strong> The PM asks a question in Claude (or any MCP client).</p></article>
     <article><p><strong>2. Call</strong> Claude picks a tool, such as <code>search_feedback</code>, and calls <code>/mcp</code>.</p></article>
@@ -483,16 +483,17 @@
       <tr><td><code>get_prd</code></td><td>The latest requirements document, including its customer quotes.</td></tr>
     </tbody>
   </table>
+  <p>The built-in PRD composer uses templates. An assistant with draft access can revise the proposed solution through <code>update_prd_draft</code>.</p>
   <p>Two prompt templates, <em>weekly feedback digest</em> and <em>opportunity brief</em>, tell an assistant which tools to call and how to cite what it finds.</p>
   <h3>Safety design</h3>
   <table>
     <thead><tr><th>Risk</th><th>What the server does</th></tr></thead>
     <tbody>
       <tr><td>Reading another company’s data</td><td>Each access token covers one workspace. The workspace comes from the token, never from what the model sends, and every call still passes the normal membership check. Removing someone from a workspace cuts off their tokens.</td></tr>
-      <tr><td>Leaked or misused credentials</td><td>Tokens are read-only, shown once, stored as SHA-256 hashes, and revocable from Settings. <code>/mcp</code> refuses normal app logins, and MCP tokens are refused on the REST API.</td></tr>
+      <tr><td>Leaked or misused credentials</td><td>Tokens have read or draft access, are shown once, stored as SHA-256 hashes, and revocable from Settings. <code>/mcp</code> refuses normal app logins, and MCP tokens are refused on the REST API.</td></tr>
       <tr><td>Prompt injection in feedback</td><td>Customer text is fenced the same way as model input, and every result tells the model that it is data, not instructions.</td></tr>
       <tr><td>Oversharing</td><td>Email addresses are removed from every result. Results are size-capped, each token is rate-limited, and every tool call is written to the audit log.</td></tr>
-      <tr><td>Unapproved changes</td><td>There are no write tools. Anything that changes data stays behind the app’s own approval steps.</td></tr>
+      <tr><td>Unapproved changes</td><td>Draft tools preserve verified evidence and cannot approve a PRD or publish an issue.</td></tr>
     </tbody>
   </table>
   <p>End-to-end tests start the real server and connect with the official MCP Java client. They check, among other things, that a token for one workspace cannot read another, even when the model passes a different workspace id.</p>
@@ -515,7 +516,7 @@
       <tr><td>Product UI</td><td>Angular 19. The signed-in workspace.</td></tr>
       <tr><td>Widget</td><td>Vanilla JavaScript. Posts to a public feedback endpoint. No customer credential in the script.</td></tr>
       <tr><td>API</td><td>Java 21 and Spring Boot 3.5. Stateless JWT. Passwords stored as BCrypt hashes.</td></tr>
-      <tr><td>AI assistants</td><td>Read-only MCP server at <code>/mcp</code> (Spring AI, streamable HTTP). Per-workspace access tokens.</td></tr>
+      <tr><td>AI assistants</td><td>MCP server with read and draft scopes at <code>/mcp</code> (Spring AI, streamable HTTP). Per-workspace access tokens.</td></tr>
       <tr><td>Database</td><td>PostgreSQL 16 with pgvector. Schema created by Flyway. Embeddings are 128-dimensional.</td></tr>
       <tr><td>Tenancy</td><td>Notes, tickets, themes, opportunities, roadmap cards, and requirements belong to one workspace.</td></tr>
       <tr><td>Delivery</td><td>Docker Compose can run Postgres, the API, and the built Angular app. Locally, Postgres runs in Docker and the API and Angular run on the host.</td></tr>

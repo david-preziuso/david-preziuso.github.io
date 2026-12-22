@@ -27,10 +27,11 @@ Built with plain HTML, CSS, and a bit of JavaScript—no framework required.
 
 You can also just open `index.html` directly in a browser without running any commands, but using `npm start` gives a slightly nicer dev experience.
 
-### Customizing
+### Maintaining the site
 
-- Replace the placeholder **LinkedIn**, **GitHub**, and **email** in the Contact section with your real links.
-- Update the **Side projects** cards with your actual projects (names, descriptions, tech stack, and links).
-- Adjust the **Experience** section with your real roles, companies, and bullet points.
-- Tweak copy in the **About me** and hero sections so it sounds exactly like you.
+Each project card supplies its title and links to the keyboard menu. Use Ctrl+K or ⌘K and search for the project name to verify both destinations. Update the corresponding case study and `llms.txt` when the implementation changes.
 
+- [Quant Research Agent](https://david-preziuso.github.io/case-studies/quant-agent/) includes the research decisions and rejected hypotheses.
+- [ProductPilot](https://david-preziuso.github.io/case-studies/productpilot/) follows one request from evidence to an issue.
+- [FounderCRM](https://david-preziuso.github.io/case-studies/foundercrm/) shows a sales conversation and its proposed actions.
+- [Chess Playbook](https://david-preziuso.github.io/chess-playbook/) is deployed separately from its own repository.

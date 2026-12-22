@@ -6,7 +6,7 @@
     <title>David Preziuso – Full-Stack Developer</title>
     <meta
       name="description"
-      content="David Preziuso – full-stack developer at IBM Federal Consulting. Experience, side projects, and how to get in touch."
+      content="David Preziuso – full-stack developer at IBM Federal Consulting. Explore my work in applied AI, quantitative research and federal software."
     />
     <link rel="canonical" href="https://david-preziuso.github.io/" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -18,7 +18,7 @@
     <meta property="og:title" content="David Preziuso – Full-Stack Developer" />
     <meta
       property="og:description"
-      content="Full-stack developer at IBM Federal Consulting. Experience, side projects, and how to get in touch."
+      content="Full-stack developer at IBM Federal Consulting. Explore my work in applied AI, quantitative research and federal software."
     />
     <meta property="og:image" content="https://david-preziuso.github.io/images/og-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -91,7 +91,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=2026-12-08b" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-22" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -146,62 +146,22 @@
                 </header>
                 <div class="about-copy">
                   <p>
-                    I’m a full-stack developer at IBM Federal Consulting, maintaining and modernizing
-                    enterprise apps for the U.S. federal government with Angular, Java/Spring Boot, and
-                    PostgreSQL.
+                    I build AI tools for research, product teams and founder-led sales.
+                    <a href="./case-studies/quant-agent/" class="about-inline-link">Quant Research Agent</a>
+                    tests market hypotheses,
+                    <a href="./case-studies/productpilot/" class="about-inline-link">ProductPilot</a>
+                    traces feature requests back to customers, and
+                    <a href="./case-studies/foundercrm/" class="about-inline-link">FounderCRM</a>
+                    flags deals that need a follow-up.
                   </p>
                   <p>
-                    On
-                    <a
-                      href="https://sam.gov/"
-                      class="about-inline-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >SAM.gov</a
-                    >, the system every business uses to register for federal contracts, I own
-                    security monitoring and remediation across 30+ microfrontends and backend services.
-                    On GSA’s
-                    <a
-                      href="https://www.go.gov/"
-                      class="about-inline-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >ETSNext</a
-                    >
-                    I worked on the MuleSoft integration layer, designing and deploying the API-led
-                    integrations that connect it to other systems, and on
-                    <a
-                      href="https://sam.gov/contracting"
-                      class="about-inline-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >FPDS</a
-                    >
-                    I worked as a business analyst, turning business requirements into acceptance
-                    criteria the dev team could build and test against.
+                    At IBM, I modernize <a href="https://sam.gov/" class="about-inline-link">SAM.gov</a>
+                    and own security monitoring and remediation across 30+ microfrontends and backend services.
                   </p>
-                  <p>
-                    Outside of work I build full-stack side projects, most recently
-                    <a href="#projects" class="about-inline-link">ProductPilot</a>,
-                    <a href="#projects" class="about-inline-link">FounderCRM</a>, and
-                    <a href="#projects" class="about-inline-link">Quant Research Agent</a>, to go deeper on
-                    applied AI and data.
-                  </p>
-                  <p>
-                    I’m interested in AI-focused roles at fast-growing startups where I can own product
-                    and delivery end to end.
-                  </p>
-                </div>
-                <div class="pill-row about-tags">
-                  <span class="pill">TypeScript / Angular</span>
-                  <span class="pill">Java / Spring Boot</span>
-                  <span class="pill">PostgreSQL + pgvector</span>
-                  <span class="pill">Claude / OpenAI</span>
-                  <span class="pill">Python</span>
-                  <span class="pill">Docker / AWS</span>
                 </div>
                 <div class="about-actions">
-                  <a href="mailto:20davidpreziuso@gmail.com" class="btn about-btn-primary">
+                  <a href="#projects" class="btn about-btn-primary">View projects ↓</a>
+                  <a href="mailto:20davidpreziuso@gmail.com" class="btn about-btn-secondary">
                     <svg class="about-btn-icon" viewBox="0 0 24 24" aria-hidden="true">
                       <path
                         fill="currentColor"
@@ -262,13 +222,47 @@
       <!-- Projects -->
       <section id="projects" class="section alt">
         <div class="container section-header">
-          <h2>Projects</h2>
-          <p>
-            Side projects I’ve built end to end to learn how to put AI into real workflows
-            carefully.
-          </p>
+          <h2>Selected projects</h2>
         </div>
         <div class="container projects-grid">
+          <article class="card project-card project-card--violet">
+            <a href="./case-studies/quant-agent/" class="project-media" tabindex="-1" aria-hidden="true">
+              <img
+                src="./images/quant-agent-evidence.jpg"
+                alt=""
+                width="1440"
+                height="850"
+                loading="lazy"
+              />
+            </a>
+            <div class="card-body">
+              <div class="card-header">
+                <h3 style="view-transition-name: quant-agent-title">Quant Research Agent</h3>
+                <span class="badge">Research</span>
+              </div>
+              <p>Does a market signal hold up outside the sector where it first appeared? I tested a reversal strategy across ten other sectors and documented why it failed the pre-registered test.</p>
+              <p class="project-highlight">The pooled result averaged +0.47% excess return per event. Its p-value of 0.163 missed the 0.05 threshold, so I left the final holdout untouched.</p>
+              <ul class="pill-row small">
+                <li class="pill">Python</li>
+                <li class="pill">FastAPI</li>
+                <li class="pill">pandas</li>
+                <li class="pill">PostgreSQL</li>
+                <li class="pill">Next.js</li>
+                <li class="pill">Claude Code</li>
+              </ul>
+              <div class="card-footer">
+                <a href="./case-studies/quant-agent/" class="link">Read the case study →</a>
+                <a
+                  href="https://github.com/david-preziuso/quant-agent"
+                  class="link subtle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code</a
+                >
+              </div>
+            </div>
+          </article>
+
           <article class="card project-card project-card--green">
             <a href="./case-studies/productpilot/" class="project-media" tabindex="-1" aria-hidden="true">
               <img
@@ -284,14 +278,8 @@
                 <h3 style="view-transition-name: productpilot-title">ProductPilot</h3>
                 <span class="badge">Product ops</span>
               </div>
-              <p>
-                Turns customer feedback into engineering work: a shared inbox, scored opportunities,
-                editable PRDs, a roadmap, and a GitHub or Jira ticket once a person approves it.
-              </p>
-              <p class="project-highlight">
-                <strong>What I focused on:</strong> automating collection and triage, so scattered support
-                tickets, emails, and feedback become a roadmap instead of a messy inbox.
-              </p>
+              <p>Collects feedback, groups recurring requests and carries customer quotes into requirements and engineering tickets.</p>
+              <p class="project-highlight">An assistant can draft a proposal through MCP. A person approves the requirements and decides whether to publish an issue to GitHub or Jira.</p>
               <ul class="pill-row small">
                 <li class="pill">Angular</li>
                 <li class="pill">Spring Boot</li>
@@ -314,28 +302,16 @@
           </article>
 
           <article class="card project-card project-card--blue">
-            <a href="./case-studies/foundercrm/" class="project-media project-media--type" tabindex="-1" aria-hidden="true">
-              <span class="type-kicker">FounderCRM</span>
-              <span class="type-line">The CRM you never have to update.</span>
-              <span class="type-list">
-                <span>Next action for every deal</span>
-                <span>Suggestions cite real records</span>
-                <span>Nothing sends without you</span>
-              </span>
+            <a href="./case-studies/foundercrm/" class="project-media" tabindex="-1" aria-hidden="true">
+              <img src="./case-studies/foundercrm/shots/03-inbox.png" alt="" width="2880" height="1800" loading="lazy" />
             </a>
             <div class="card-body">
               <div class="card-header">
                 <h3 style="view-transition-name: foundercrm-title">FounderCRM</h3>
                 <span class="badge">Sales</span>
               </div>
-              <p>
-                Contacts, deals, inbox, and calendar for founder-led sales. Instead of rewarding data
-                entry, it surfaces the next step for every relationship and open deal.
-              </p>
-              <p class="project-highlight">
-                <strong>What I focused on:</strong> an AI assistant that can only cite records that
-                exist in the workspace, and email or calendar writes that need confirmation first.
-              </p>
+              <p>Connects contacts, email and calendar activity so a founder can see which deals need attention today.</p>
+              <p class="project-highlight">Each suggested action includes the evidence behind it. The founder reviews changes before a deal moves or a message goes out.</p>
               <ul class="pill-row small">
                 <li class="pill">Angular 19</li>
                 <li class="pill">Spring Boot</li>
@@ -347,50 +323,6 @@
                 <a href="./case-studies/foundercrm/" class="link">Read the case study →</a>
                 <a
                   href="https://github.com/david-preziuso/FounderCRM"
-                  class="link subtle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Code</a
-                >
-              </div>
-            </div>
-          </article>
-
-          <article class="card project-card project-card--violet">
-            <a href="./case-studies/quant-agent/" class="project-media" tabindex="-1" aria-hidden="true">
-              <img
-                src="./images/quant-agent-evidence.jpg"
-                alt=""
-                width="1440"
-                height="850"
-                loading="lazy"
-              />
-            </a>
-            <div class="card-body">
-              <div class="card-header">
-                <h3 style="view-transition-name: quant-agent-title">Quant Research Agent</h3>
-                <span class="badge">Research</span>
-              </div>
-              <p>
-                Proposes stock-market trading ideas, tests them against 26 years of data for 657
-                stocks and ETFs, and writes up the evidence every night. Research only: it never trades.
-              </p>
-              <p class="project-highlight">
-                <strong>What I focused on:</strong> statistics that reject lucky results: realistic
-                costs, multiple-testing control, and pre-registered final tests.
-              </p>
-              <ul class="pill-row small">
-                <li class="pill">Python</li>
-                <li class="pill">FastAPI</li>
-                <li class="pill">pandas</li>
-                <li class="pill">PostgreSQL</li>
-                <li class="pill">Next.js</li>
-                <li class="pill">Claude Code</li>
-              </ul>
-              <div class="card-footer">
-                <a href="./case-studies/quant-agent/" class="link">Read the case study →</a>
-                <a
-                  href="https://github.com/david-preziuso/quant-agent"
                   class="link subtle"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -422,15 +354,8 @@
                 <h3>Chess Openings Cheat Sheet</h3>
                 <span class="badge">Learning</span>
               </div>
-              <p>
-                A study tool for 25 classical openings. Watch each line play out like a short video,
-                then play your side against the book. Runs in the browser, with no account.
-              </p>
-              <p class="project-highlight">
-                <strong>What I focused on:</strong> turning study into a loop: watch a line like a
-                short video, play it back yourself, and see which lines in your repertoire still need
-                practice.
-              </p>
+              <p>Watch a line, then play your side against the book. Study 25 openings and save your repertoire in the browser without an account.</p>
+              <p class="project-highlight">Using a hint costs first-try credit. The tests replay every line with chess.js to catch illegal moves.</p>
               <ul class="pill-row small">
                 <li class="pill">React</li>
                 <li class="pill">TypeScript</li>
@@ -577,7 +502,7 @@
       </div>
     </dialog>
 
-    <script src="./script.js?v=2026-12-08e"></script>
+    <script src="./script.js?v=2026-12-22"></script>
     <script src="./hero-constellation.js?v=2026-12-08d" defer></script>
   </body>
 </html>
